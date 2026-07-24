@@ -1,0 +1,2848 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial Brutalism</title>
+    
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@700,600,500,400&f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#f2f2f2',
+                        foreground: '#111111',
+                        muted: '#b6b5b5',
+                        mutedDark: '#838282',
+                        dark: '#1e1e1e',
+                        light: '#f6f6f6',
+                        echo: {
+                            1: '#bfbfbf',
+                            2: '#c9c9c9',
+                            3: '#d1d1d1',
+                            4: '#d9d9d9'
+                        }
+                    },
+                    fontFamily: {
+                        clash: ['Clash Display', 'sans-serif'],
+                        satoshi: ['Satoshi', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    transitionTimingFunction: {
+                        'custom-ease': 'cubic-bezier(0.77, 0, 0.175, 1)',
+                    },
+                    letterSpacing: {
+                        tightest: '-0.05em',
+                    },
+                    lineHeight: {
+                        tighter: '0.9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f2f2f2;
+            color: #111111;
+            font-family: 'Satoshi', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* The Typographic Echo Stack Component */
+        .echo-container {
+            position: relative;
+            display: inline-block;
+            font-family: 'Clash Display', sans-serif;
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+        
+        .echo-main { position: relative; z-index: 10; color: #111111; }
+        .echo-layer { position: absolute; top: 0; left: 0; white-space: nowrap; pointer-events: none; user-select: none; }
+        .echo-layer-1 { transform: translate(-0.04em, -0.04em); color: #bfbfbf; z-index: 4; }
+        .echo-layer-2 { transform: translate(-0.08em, -0.08em); color: #c9c9c9; z-index: 3; }
+        .echo-layer-3 { transform: translate(-0.12em, -0.12em); color: #d1d1d1; z-index: 2; }
+        .echo-layer-4 { transform: translate(-0.16em, -0.16em); color: #d9d9d9; z-index: 1; }
+
+        /* Showcase Image Interaction Styles */
+        .showcase-item { position: relative; overflow: hidden; background-color: #e5e5e5; }
+        .showcase-image { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%); transform: scale(1); transition: transform 700ms cubic-bezier(0.77, 0, 0.175, 1), filter 700ms cubic-bezier(0.77, 0, 0.175, 1); }
+        .showcase-item:hover .showcase-image { filter: grayscale(0%); transform: scale(1.05); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #d1d1d1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #111111; }
+        
+        /* Custom Input Styling for Checkout */
+        .checkout-input {
+            width: 100%;
+            border: 2px solid #d1d1d1;
+            padding: 0.75rem 1rem;
+            font-family: 'Satoshi', sans-serif;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s;
+            border-radius: 0px;
+        }
+        .checkout-input:focus { border-color: #111111; }
+        .checkout-label {
+            display: block;
+            font-size: 0.75rem;
+            color: #838282;
+            margin-bottom: 0.25rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        /* Checkout Accordion Styles */
+        .chk-accordion-header {
+            background-color: #e5e5e5;
+            padding: 1rem;
+            font-family: 'Satoshi', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 0;
+            margin-bottom: 0.5rem;
+            transition: background-color 0.2s;
+            border: 2px solid transparent;
+        }
+        .chk-accordion-header:hover { background-color: #d9d9d9; border-color: #111; }
+        .chk-accordion-content {
+            display: none;
+            padding: 1rem;
+            border: 2px solid #e5e5e5;
+            border-top: none;
+            margin-bottom: 1rem;
+            margin-top: -0.5rem;
+        }
+        .chk-accordion-content.active { display: block; }
+
+        /* Payment Method Radio Button Styles */
+        .payment-radio-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid #e5e5e5;
+            cursor: pointer;
+            background: white;
+            transition: all 0.2s;
+        }
+        .payment-radio-label:hover { border-color: #111111; }
+        .payment-radio-input:checked + .payment-radio-label {
+            border-color: #111111;
+            background-color: #fafafa;
+            box-shadow: 4px 4px 0 0 #111;
+            transform: translate(-2px, -2px);
+        }
+        .payment-logo { height: 28px; width: auto; object-fit: contain; }
+        
+        .barcode-pattern {
+            background-image: repeating-linear-gradient(to right, #111 0, #111 4px, transparent 4px, transparent 8px, #111 8px, #111 10px, transparent 10px, transparent 14px, #111 14px, #111 20px, transparent 20px, transparent 24px);
+        }
+    </style>
+</head>
+<body class="selection:bg-foreground selection:text-background">
+
+    <header class="sticky top-0 z-50 h-[80px] w-full bg-background/90 backdrop-blur-[12px] border-b-2 border-dark flex items-center justify-between px-6 md:px-12">
+        <div class="flex items-center">
+            <a href="#" class="inline-block">
+                <img src="https://i.ibb.co.com/KjspMQ9s/1-copy-removebg-preview.png" alt="UMBASS Logo" class="h-12 md:h-15 w-auto object-contain mix-blend-multiply scale-[1.5] md:scale-[1.8]" style="transform-origin: left center;" />
+            </a>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <div class="relative hidden md:block">
+                <button aria-label="Language" class="hover:text-muted transition-colors flex items-center gap-1.5 font-satoshi font-medium text-[15px]" onclick="toggleLangMenu()">
+                    <svg xmlns="http://www.w3.org/200w/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span id="current-lang-text">Indonesia</span>
+                    <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div id="lang-dropdown" class="absolute right-0 top-10 mt-2 w-48 bg-white border-2 border-dark shadow-[4px_4px_0_0_#111] hidden z-50">
+                    <div class="flex flex-col font-satoshi text-[14px] text-foreground font-bold uppercase">
+                        <button onclick="setLanguage('id')" class="text-left px-5 py-3 border-b-2 border-dark hover:bg-black hover:text-white transition-colors">ID</button>
+                        <button onclick="setLanguage('en')" class="text-left px-5 py-3 hover:bg-black hover:text-white transition-colors">EN</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <button aria-label="Cari" class="hover:text-muted transition-colors flex items-center" onclick="toggleSearch()">
+                    <svg xmlns="http://www.w3.org/200w/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <div id="search-dropdown" class="absolute right-0 top-10 mt-2 w-64 md:w-72 bg-white shadow-[6px_6px_0_0_#111] border-2 border-dark hidden z-50">
+                    <div class="flex">
+                        <input type="text" id="search-input" data-i18n="search_placeholder" placeholder="Cari nama produk..." class="w-full px-4 py-3 border-r-2 border-dark focus:outline-none font-satoshi text-sm text-foreground font-bold" onkeypress="handleSearchEnter(event)">
+                        <button onclick="executeSearch()" class="bg-black hover:bg-dark text-white px-4 py-3 transition-colors flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <button aria-label="Keranjang" class="relative hover:text-muted transition-colors" onclick="openCart()">
+                <svg xmlns="http://www.w3.org/200w/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span id="cart-badge-count" class="absolute -top-1.5 -right-2 bg-foreground text-background text-[10px] font-bold w-[18px] h-[18px] rounded-full flex items-center justify-center">0</span>
+            </button>
+
+            <div class="relative hidden md:block">
+                <button aria-label="Akun" class="hover:text-muted transition-colors flex items-center" onclick="toggleAccountMenu()">
+                    <svg xmlns="http://www.w3.org/200w/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <div id="account-dropdown" class="absolute right-0 top-10 mt-2 w-48 bg-white border-2 border-dark shadow-[4px_4px_0_0_#111] hidden z-50">
+                    <div id="account-menu-content" class="flex flex-col font-satoshi text-[14px] text-foreground font-bold uppercase">
+                        <!-- Content Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="w-full min-h-[70vh] md:min-h-screen flex items-center justify-center px-4 pt-10">
+            <div class="echo-container text-[14vw] md:text-[180px]">
+                <div class="echo-layer echo-layer-4" aria-hidden="true">UMBASS</div>
+                <div class="echo-layer echo-layer-3" aria-hidden="true">UMBASS</div>
+                <div class="echo-layer echo-layer-2" aria-hidden="true">UMBASS</div>
+                <div class="echo-layer echo-layer-1" aria-hidden="true">UMBASS</div>
+                <h1 class="echo-main">UMBASS</h1>
+            </div>
+        </section>
+
+        <section id="konsep" class="py-32 px-6 md:px-12 max-w-7xl mx-auto flex flex-col items-center text-center">
+            <h2 class="font-clash text-4xl md:text-6xl lg:text-7xl font-bold tracking-tightest leading-tighter text-foreground max-w-5xl mb-24 uppercase">
+                UMBASS INDONESIA
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 w-full text-left border-t-4 border-b-4 border-foreground py-12">
+                <div class="space-y-4">
+                    <h3 class="font-clash font-bold text-xl uppercase tracking-tight text-foreground" data-i18n="concept_1_title"></h3>
+                    <p class="font-satoshi font-medium text-mutedDark leading-relaxed" data-i18n="concept_1_desc">Siluet bersih dan detail yang terukur menciptakan tampilan yang elegan untuk wanita modern.</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="font-clash font-bold text-xl uppercase tracking-tight text-foreground" data-i18n="concept_2_title">Everyday Function</h3>
+                    <p class="font-satoshi font-medium text-mutedDark leading-relaxed" data-i18n="concept_2_desc">Setiap kompartemen, ukuran, dan bentuk dirancang untuk mendukung aktivitas harian dengan lebih praktis.</p>
+                </div>
+                <div class="space-y-4">
+                    <h3 class="font-clash font-bold text-xl uppercase tracking-tight text-foreground" data-i18n="concept_3_title">Lasting Quality</h3>
+                    <p class="font-satoshi font-medium text-mutedDark leading-relaxed" data-i18n="concept_3_desc">Material pilihan dan konstruksi yang presisi menghadirkan kualitas yang dapat diandalkan dalam jangka panjang.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="katalog" class="py-24 px-6 md:px-12 max-w-[1600px] mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16">
+                <h2 class="font-clash font-bold text-4xl md:text-6xl tracking-tight text-foreground uppercase" data-i18n="katalog_title">Etalase</h2>
+                <p class="font-satoshi font-medium text-mutedDark max-w-sm mt-4 md:mt-0 md:text-right" data-i18n="katalog_desc">Setiap koleksi dibuat untuk melengkapi gaya hidup modern melalui desain yang sederhana, fungsional, dan berkelas.</p>
+            </div>
+
+            <!-- Kirana Collection -->
+            <div class="mb-24">
+                <div class="flex justify-between items-center border-b-4 border-foreground pb-4 mb-8">
+                    <h3 class="font-clash font-bold text-2xl uppercase tracking-tight text-foreground" data-i18n="katalog_header_kirana">Kirana Tote Bag</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+                    <!-- Produk 1 -->
+                    <div class="group cursor-pointer flex flex-col" onclick="openProduct('Cream Kirana Tote Bag', 'Rp 201.920', 'Rp 403.840', 'https://i.ibb.co.com/XZrnd8Rd/Triple-Kirana.jpg', 'https://i.ibb.co.com/fzyyTNkS/Cream-Kirana-1.jpg', 'https://i.ibb.co.com/f6cktSg/Cream-Kirana-2.jpg', 'https://i.ibb.co.com/nXChwPh/Cream-Kirana-3.jpg', 'https://i.ibb.co.com/PVDs1nY/Whats-App-Image-2026-05-23-at-14-19-23.jpg')">
+                        <div class="showcase-item border-2 border-foreground aspect-square mb-6 relative overflow-hidden shadow-[6px_6px_0_0_#111] group-hover:shadow-none group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all">
+                            <img src="https://i.ibb.co.com/fzyyTNkS/Cream-Kirana-1.jpg" class="showcase-image w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-clash font-bold text-xl text-foreground uppercase tracking-tight">Kirana</h4>
+                                <p class="font-satoshi text-sm text-mutedDark mt-1 font-bold" data-i18n="p_kirana_cream">Cream Tote Bag</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-satoshi text-xs text-mutedDark line-through font-bold">Rp 403.840</span>
+                                <span class="font-satoshi font-bold text-white bg-red-600 px-2 py-1 text-sm border-2 border-red-800 shadow-[2px_2px_0_0_#800]">Rp 201.920</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Produk 2 -->
+                    <div class="group cursor-pointer flex flex-col" onclick="openProduct('Red Kirana Tote Bag', 'Rp 201.920', 'Rp 403.840', 'https://i.ibb.co.com/XZrnd8Rd/Triple-Kirana.jpg','https://i.ibb.co.com/CpGJd9Ft/1-page-0001-1.jpg', 'https://i.ibb.co.com/d0W0skJH/Red-Kirana-2.jpg', 'https://i.ibb.co.com/NdzyGmJL/Red-Kirana-3.jpg', 'https://i.ibb.co.com/PVDs1nY/Whats-App-Image-2026-05-23-at-14-19-23.jpg')">
+                        <div class="showcase-item border-2 border-foreground aspect-square mb-6 relative overflow-hidden shadow-[6px_6px_0_0_#111] group-hover:shadow-none group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all">
+                            <img src="https://i.ibb.co.com/CpGJd9Ft/1-page-0001-1.jpg" class="showcase-image w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-clash font-bold text-xl text-foreground uppercase tracking-tight">Kirana</h4>
+				                <p class="font-satoshi text-sm text-mutedDark mt-1 font-bold" data-i18n="p_kirana_red">Red Tote Bag</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-satoshi text-xs text-mutedDark line-through font-bold">Rp 403.840</span>
+                                <span class="font-satoshi font-bold text-white bg-red-600 px-2 py-1 text-sm border-2 border-red-800 shadow-[2px_2px_0_0_#800]">Rp 201.920</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produk 3 -->
+                    <div class="group cursor-pointer flex flex-col" onclick="openProduct('Black Kirana Tote Bag', 'Rp 201.920', 'Rp 403.840', 'https://i.ibb.co.com/XZrnd8Rd/Triple-Kirana.jpg','https://i.ibb.co.com/F4SdB0ph/Black-Kirana-1.jpg', 'https://i.ibb.co.com/8DKC29NY/Black-Kirana-2.jpg', 'https://i.ibb.co.com/8TnBnmY/Black-Kirana-3.jpg', 'https://i.ibb.co.com/PVDs1nY/Whats-App-Image-2026-05-23-at-14-19-23.jpg')">
+                        <div class="showcase-item border-2 border-foreground aspect-square mb-6 relative overflow-hidden shadow-[6px_6px_0_0_#111] group-hover:shadow-none group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all">
+                            <img src="https://i.ibb.co.com/F4SdB0ph/Black-Kirana-1.jpg" class="showcase-image w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-clash font-bold text-xl text-foreground uppercase tracking-tight">Kirana</h4>
+                                <p class="font-satoshi text-sm text-mutedDark mt-1 font-bold" data-i18n="p_kirana_black">Black Tote Bag</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-satoshi text-xs text-mutedDark line-through font-bold">Rp 403.840</span>
+                                <span class="font-satoshi font-bold text-white bg-red-600 px-2 py-1 text-sm border-2 border-red-800 shadow-[2px_2px_0_0_#800]">Rp 201.920</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Luna Collection -->
+            <div>
+                <div class="flex justify-between items-center border-b-4 border-foreground pb-4 mb-8">
+                    <h3 class="font-clash font-bold text-2xl uppercase tracking-tight text-foreground" data-i18n="katalog_header_luna">Luna Bag</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+                    <!-- Produk 4 -->
+                    <div class="group cursor-pointer flex flex-col" onclick="openProduct('Taupe Luna Bag', 'Rp 654.460', 'Rp 1.522.000', 'https://i.ibb.co.com/G4nMZhVy/Whats-App-Image-2026-05-23-at-14-59-26.jpg','https://i.ibb.co.com/CsVkjM6N/Whats-App-Image-2026-05-23-at-13-50-09.jpg','https://i.ibb.co.com/LD8hmqJx/Whats-App-Image-2026-05-23-at-13-50-09-3.jpg','https://i.ibb.co.com/zyYt4NY/Whats-App-Image-2026-05-23-at-13-50-09-1.jpg','https://i.ibb.co.com/FLFsqDHy/Whats-App-Image-2026-05-23-at-14-20-45.jpg')">
+                        <div class="showcase-item border-2 border-foreground aspect-square mb-6 relative overflow-hidden shadow-[6px_6px_0_0_#111] group-hover:shadow-none group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all">
+                            <img src="https://i.ibb.co.com/CsVkjM6N/Whats-App-Image-2026-05-23-at-13-50-09.jpg" class="showcase-image w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-clash font-bold text-xl text-foreground uppercase tracking-tight">Luna</h4>
+                                <p class="font-satoshi text-sm text-mutedDark mt-1 font-bold" data-i18n="p_luna_taupe">Taupe Bag</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-satoshi text-xs text-mutedDark line-through font-bold">Rp 1.522.000</span>
+                                <span class="font-satoshi font-bold text-white bg-red-600 px-2 py-1 text-sm border-2 border-red-800 shadow-[2px_2px_0_0_#800]">Rp 654.460</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produk 5 -->
+                    <div class="group cursor-pointer flex flex-col" onclick="openProduct('Black Luna Bag', 'Rp 654.460', 'Rp 1.522.000', 'https://i.ibb.co.com/G4nMZhVy/Whats-App-Image-2026-05-23-at-14-59-26.jpg','https://i.ibb.co.com/60VCmFZ5/Chat-GPT-Image-May-22-2026-04-24-15-PM.png','https://i.ibb.co.com/DfkzDLfC/Whats-App-Image-2026-05-23-at-11-20-22-2.jpg','https://i.ibb.co.com/XxCvL7Fs/Whats-App-Image-2026-05-23-at-11-20-22.jpg','https://i.ibb.co.com/FLFsqDHy/Whats-App-Image-2026-05-23-at-14-20-45.jpg')">
+                        <div class="showcase-item border-2 border-foreground aspect-square mb-6 relative overflow-hidden shadow-[6px_6px_0_0_#111] group-hover:shadow-none group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all">
+                            <img src="https://i.ibb.co.com/60VCmFZ5/Chat-GPT-Image-May-22-2026-04-24-15-PM.png" class="showcase-image w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-clash font-bold text-xl text-foreground uppercase tracking-tight">Luna</h4>
+                                <p class="font-satoshi text-sm text-mutedDark mt-1 font-bold" data-i18n="p_luna_black">Black Bag</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-satoshi text-xs text-mutedDark line-through font-bold">Rp 1.522.000</span>
+                                <span class="font-satoshi font-bold text-white bg-red-600 px-2 py-1 text-sm border-2 border-red-800 shadow-[2px_2px_0_0_#800]">Rp 654.460</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produk 6 -->
+                    <div class="group cursor-pointer flex flex-col" onclick="openProduct('Burgundy Luna Bag', 'Rp 654.460', 'Rp 1.522.000', 'https://i.ibb.co.com/G4nMZhVy/Whats-App-Image-2026-05-23-at-14-59-26.jpg','https://i.ibb.co.com/MkFMHFfN/Whats-App-Image-2026-05-23-at-13-26-58.jpg','https://i.ibb.co.com/6c7crTqf/Whats-App-Image-2026-05-23-at-13-26-58-3.jpg','https://i.ibb.co.com/FjW7Gqg/Whats-App-Image-2026-05-23-at-13-26-58-1.jpg','https://i.ibb.co.com/FLFsqDHy/Whats-App-Image-2026-05-23-at-14-20-45.jpg')">
+                        <div class="showcase-item border-2 border-foreground aspect-square mb-6 relative overflow-hidden shadow-[6px_6px_0_0_#111] group-hover:shadow-none group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all">
+                            <img src="https://i.ibb.co.com/MkFMHFfN/Whats-App-Image-2026-05-23-at-13-26-58.jpg" class="showcase-image w-full h-full object-cover" loading="lazy">
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-clash font-bold text-xl text-foreground uppercase tracking-tight">Luna</h4>
+                                <p class="font-satoshi text-sm text-mutedDark mt-1 font-bold" data-i18n="p_luna_burgundy">Burgundy Bag</p>
+                            </div>
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="font-satoshi text-xs text-mutedDark line-through font-bold">Rp 1.522.000</span>
+                                <span class="font-satoshi font-bold text-white bg-red-600 px-2 py-1 text-sm border-2 border-red-800 shadow-[2px_2px_0_0_#800]">Rp 654.460</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="relative bg-black text-white pt-32 pb-12 px-6 mt-32 border-t-4 border-foreground">
+        <div class="absolute left-1/2 -top-10 -translate-x-1/2 w-11/12 md:w-3/4 max-w-4xl bg-white text-foreground border-4 border-foreground shadow-[8px_8px_0_0_#fff] px-8 py-10 z-20">
+            <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-black text-white px-6 py-2 border-2 border-white font-clash font-bold text-lg whitespace-nowrap" data-i18n="follow_us">
+                Follow us on
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16 mt-4">
+                <a href="https://www.instagram.com/umbass_id" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center group">
+                    <div class="w-16 h-16 border-4 border-foreground flex items-center justify-center mb-3 group-hover:bg-foreground group-hover:text-white transition-colors shadow-[4px_4px_0_0_#111]">
+                        <svg xmlns="http://www.w3.org/200w/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </div>
+                    <span class="font-satoshi font-bold text-sm uppercase">Instagram</span>
+                    <span class="font-satoshi text-xs font-bold text-mutedDark">@umbass_id</span>
+                </a>
+
+                <a href="https://www.tiktok.com/@umbass_id" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center group">
+                    <div class="w-16 h-16 border-4 border-foreground flex items-center justify-center mb-3 group-hover:bg-foreground group-hover:text-white transition-colors shadow-[4px_4px_0_0_#111]">
+                        <svg xmlns="http://www.w3.org/200w/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </div>
+                    <span class="font-satoshi font-bold text-sm uppercase">Tiktok</span>
+                    <span class="font-satoshi text-xs font-bold text-mutedDark">@umbass_id</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 pt-16">
+            <div class="flex flex-col gap-4 font-satoshi text-[15px] font-bold uppercase">
+                <h4 class="font-clash font-bold text-xl mb-4 text-white" data-i18n="category_title">Category</h4>
+                <a href="#" class="text-muted hover:text-white transition-colors tracking-wider" data-i18n="tote_bag">Tote Bag</a>
+                <a href="#" class="text-muted hover:text-white transition-colors tracking-wider" data-i18n="hand_bag">Hand Bag</a>
+                <a href="#" class="text-muted hover:text-white transition-colors tracking-wider" data-i18n="cross_bag">Crossbody Bag</a>
+                <a href="#" class="text-muted hover:text-white transition-colors tracking-wider" data-i18n="shoulder_bag">Shoulder Bag</a>
+            </div>
+
+            <div class="flex flex-col gap-4 font-satoshi text-[15px] font-bold uppercase md:text-right">
+                <h4 class="font-clash font-bold text-xl mb-4 text-white" data-i18n="contact_info">Contact Info</h4>
+                <a href="mailto:umbassindonesia@gmail.com" class="text-muted hover:text-white transition-colors tracking-wider">umbassindonesia@gmail.com</a>
+                <a href="https://wa.me/6281297519700" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-white transition-colors tracking-wider">+62812-9751-9700</a>
+            </div>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto border-t-2 border-white/20 pt-8 mt-12 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-satoshi font-bold uppercase tracking-widest text-muted">
+            <span data-i18n="copyright">&copy; 2026 UMBASS INDONESIA. Hak cipta dilindungi.</span>
+        </div>
+    </footer>
+
+    <!-- MODAL KERANJANG -->
+    <div id="cart-modal" class="fixed inset-0 z-[100] bg-white hidden overflow-y-auto">
+        <div class="min-h-screen relative w-full pb-20">
+            <div class="sticky top-0 z-50 bg-white border-b-4 border-foreground py-6 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between shadow-sm">
+                <button onclick="closeCart()" class="flex items-center gap-2 text-foreground font-satoshi font-bold text-sm uppercase px-4 py-2 border-2 border-foreground hover:bg-foreground hover:text-white transition-all absolute left-6 md:left-12 top-6 md:relative md:top-0 md:left-0 shadow-[2px_2px_0_0_#111]">
+                    <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg> <span data-i18n="cart_back">Kembali</span>
+                </button>
+                <div class="flex-1 flex flex-col items-center mt-12 md:mt-0">
+                    <h2 class="font-clash font-bold text-2xl md:text-3xl text-foreground uppercase tracking-widest" data-i18n="cart_title">Keranjang</h2>
+                </div>
+                <div class="hidden md:block w-[100px]"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-12 py-10 flex flex-col lg:flex-row gap-12">
+                <div class="flex-1">
+                    <div class="grid grid-cols-12 gap-4 pb-4 border-b-2 border-foreground text-xs font-bold font-satoshi uppercase tracking-widest text-foreground mb-4">
+                        <div class="col-span-6 md:col-span-5 flex justify-between">
+                            <span><span id="cart-count-header">0</span> <span data-i18n="cart_items_count">Barang</span></span> 
+                            <span data-i18n="cart_product" class="hidden md:inline">Produk</span>
+                        </div>
+                        <div class="col-span-2 text-center hidden md:block" data-i18n="cart_price">Harga</div>
+                        <div class="col-span-3 md:col-span-2 text-center" data-i18n="cart_qty">Jumlah</div>
+                        <div class="col-span-3 md:col-span-2 text-right" data-i18n="cart_subtotal">Subtotal</div>
+                        <div class="col-span-1"></div>
+                    </div>
+
+                    <div id="cart-items-container" class="flex flex-col">
+                        <!-- Data keranjang masuk kesini dari JS -->
+                    </div>
+                    
+                    <div id="cart-empty-state" class="py-16 text-center font-satoshi font-bold uppercase tracking-widest text-mutedDark border-b-2 border-foreground text-sm" data-i18n="cart_nodata">
+                        Keranjang masih kosong.
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+                        <!-- Space for bottom info -->
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-[400px] shrink-0">
+                    <div class="bg-white border-4 border-foreground p-6 md:p-8 shadow-[8px_8px_0_0_#111]">
+                        <h3 class="font-clash font-bold text-lg mb-6 uppercase tracking-widest text-foreground" data-i18n="cart_summary">Ringkasan Pesanan</h3>
+                        
+                        <div class="flex justify-between font-satoshi font-bold text-sm mb-4 border-b-2 border-foreground pb-6 text-foreground uppercase tracking-widest">
+                            <span data-i18n="cart_subtotal">Subtotal Produk</span>
+                            <span id="cart-subtotal-price">Rp 0</span>
+                        </div>
+                        
+                        <!-- FITUR KODE PROMO (DISKON) -->
+                        <div id="cart-discount-row" class="flex justify-between font-satoshi text-sm mb-4 border-b-2 border-foreground pb-6 text-red-600 hidden font-bold uppercase tracking-widest">
+                            <span>Diskon (<span id="cart-promo-label"></span>)</span>
+                            <span id="cart-discount-price">- Rp 0</span>
+                        </div>
+
+                        <div class="flex justify-between font-satoshi mb-1 text-foreground">
+                            <span class="font-bold uppercase tracking-widest text-sm" data-i18n="cart_est_total">Jumlah Estimasi:</span>
+                            <span class="font-bold text-xl" id="cart-total-price">Rp 0</span>
+                        </div>
+                        
+                        <div class="font-satoshi font-bold text-[10px] text-mutedDark mb-8 uppercase tracking-widest" data-i18n="cart_tax_note">Termasuk biaya pekerjaan dan pajak</div>
+                        
+                        <button onclick="openCheckout()" class="w-full bg-black text-white py-4 font-satoshi font-bold text-[14px] hover:bg-white hover:text-black hover:border-black border-2 border-transparent transition-colors uppercase tracking-widest shadow-[4px_4px_0_0_#111]" id="btn-to-checkout" data-i18n="cart_checkout">Lanjutkan Ke Pembayaran</button>
+
+                                            </div>
+
+                    <!-- KOTAK KODE PROMO -->
+                    <div class="bg-white border-4 border-foreground p-6 md:p-8 mt-10 shadow-[8px_8px_0_0_#111]">
+                        <h3 class="font-clash font-bold text-sm mb-4 uppercase flex justify-between text-foreground tracking-widest">
+                            <span data-i18n="cart_promo_code">Kode Promo</span> <span>-</span>
+                        </h3>
+                        <div class="flex">
+                            <input type="text" id="promo-input" data-i18n="cart_promo_placeholder" placeholder="Masukkan kode promo" class="w-full px-4 py-3 text-sm focus:outline-none bg-white border-2 border-foreground border-r-0 font-satoshi text-foreground font-bold uppercase">
+                            <button onclick="applyPromo()" class="bg-black border-2 border-black text-white px-4 py-3 font-satoshi font-bold text-xs uppercase hover:bg-white hover:text-black transition-colors" data-i18n="cart_apply">TERAPKAN</button>
+                        </div>
+                        <div id="promo-message" class="text-[11px] font-satoshi mt-3 hidden font-bold block uppercase tracking-wider"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- MODAL CHECKOUT -->
+    <div id="checkout-modal" class="fixed inset-0 z-[110] bg-white hidden overflow-y-auto">
+        <div class="sticky top-0 z-50 bg-white border-b-4 border-foreground py-6 px-6 md:px-12 flex items-center justify-center shadow-sm">
+            <h1 class="font-clash font-bold text-2xl md:text-4xl tracking-tightest uppercase text-foreground">UMBASS</h1>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 py-10">
+            <h2 class="font-clash font-bold text-2xl md:text-3xl uppercase tracking-widest mb-10 text-foreground border-b-4 border-foreground pb-4 inline-block" data-i18n="chk_title_secure">SECURE CHECKOUT</h2>
+
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-16">
+                <!-- ================= KOLOM KIRI ================= -->
+                <div class="flex-[2] font-satoshi">
+                    
+                    <!-- 0. ORDER DETAILS -->
+                    <div class="chk-accordion-header border-2 border-foreground shadow-[4px_4px_0_0_#111]" onclick="toggleCheckoutAccordion('chk-order-details', 'icon-chk-order-details')">
+                        <span data-i18n="chk_acc_order">ORDER DETAILS</span>
+                        <div class="bg-black text-white p-1 transition-transform duration-300 transform rotate-180" id="icon-chk-order-details">
+                            <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                    </div>
+                    <div id="chk-order-details" class="chk-accordion-content active !p-0 border-2 border-foreground !mt-0 shadow-[4px_4px_0_0_#111] mb-8">
+                        <div class="bg-foreground text-white grid grid-cols-12 gap-2 p-3 font-clash font-bold text-[11px] uppercase tracking-wider border-b-2 border-foreground">
+                            <div class="col-span-5 md:col-span-4" data-i18n="cart_items_count">ITEMS</div>
+                            <div class="col-span-2 text-center hidden md:block" data-i18n="chk_tbl_gift">GIFTWRAP</div>
+                            <div class="col-span-2 text-center hidden md:block" data-i18n="cart_price">PRICE</div>
+                            <div class="col-span-2 md:col-span-1 text-center" data-i18n="cart_qty">QTY</div>
+                            <div class="col-span-4 md:col-span-2 text-right pr-2" data-i18n="cart_subtotal">SUBTOTAL</div>
+                            <div class="col-span-1 text-center"></div>
+                        </div>
+                        <div id="checkout-items-container" class="bg-white"></div>
+                    </div>
+
+                    <!-- 1. ADDRESS -->
+                    <div class="bg-black text-white p-4 font-bold text-[13px] uppercase tracking-widest mb-6 mt-8 shadow-[4px_4px_0_0_#ccc]" data-i18n="chk_acc_addr">ADDRESS AND SHIPPING</div>
+                    <div class="mb-12 border-2 border-foreground p-6 shadow-[4px_4px_0_0_#111]" id="main-address-form">
+                        <div class="font-satoshi text-[11px] font-bold text-red-600 uppercase tracking-widest mb-6" data-i18n="chk_req_fields">* Bagian ini wajib diisi.</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div><label class="checkout-label mt-0 text-foreground" data-i18n="chk_fname">Nama depan *</label><input type="text" class="checkout-input focus:shadow-[4px_4px_0_0_#111]"></div>
+                            <div><label class="checkout-label mt-0 md:mt-0 text-foreground" data-i18n="chk_lname">Nama belakang *</label><input type="text" class="checkout-input focus:shadow-[4px_4px_0_0_#111]"></div>
+                        </div>
+                        <div class="mt-6 text-[11px] font-satoshi font-bold uppercase tracking-widest border-b-2 border-foreground pb-2 inline-block" data-i18n="chk_loc">Lokasi: Indonesia (ID)</div>
+                        <div><label class="checkout-label text-foreground" data-i18n="chk_addr">Alamat Lengkap *</label><input type="text" class="checkout-input focus:shadow-[4px_4px_0_0_#111]"></div>
+                        <div class="w-full md:w-1/2 pr-0 md:pr-4"><label class="checkout-label text-foreground" data-i18n="chk_zip">Kode Pos *</label><input type="text" class="checkout-input focus:shadow-[4px_4px_0_0_#111]"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                            <div><label class="checkout-label text-foreground" data-i18n="chk_prov">Provinsi *</label><select id="form-provinsi" onchange="updateCheckoutKotaForm()" class="checkout-input bg-white cursor-pointer focus:shadow-[4px_4px_0_0_#111]"><option value="" disabled selected>Pilih Provinsi...</option></select></div>
+                            <div><label class="checkout-label text-foreground" data-i18n="chk_city">Kota *</label><select id="form-kota" onchange="updateCheckoutKecamatanForm()" class="checkout-input bg-white cursor-pointer focus:shadow-[4px_4px_0_0_#111]" disabled><option value="" disabled selected>Pilih Kota...</option></select></div>
+                            <div><label class="checkout-label text-foreground" data-i18n="chk_dist">Wilayah *</label><select id="form-kecamatan" onchange="calculateFinalShipping(false)" class="checkout-input bg-white cursor-pointer focus:shadow-[4px_4px_0_0_#111]" disabled><option value="" disabled selected>Pilih Wilayah...</option></select></div>
+                        </div>
+                        <div class="mt-6 flex flex-col md:flex-row md:items-center gap-2">
+                            <label class="checkout-label text-foreground mt-0 w-32 shrink-0" data-i18n="chk_phone">Nomor ponsel *</label>
+                            <div class="flex w-full md:w-1/2 focus-within:shadow-[4px_4px_0_0_#111] transition-shadow"><select class="checkout-input w-24 bg-white border-r-0 rounded-r-none px-2 text-center cursor-pointer font-bold border-foreground"><option>+62</option></select><input type="text" class="checkout-input rounded-l-none border-foreground"></div>
+                        </div>
+                        <div class="mt-6"><label class="checkout-label text-foreground" data-i18n="chk_email">Alamat email *</label><input type="email" class="checkout-input focus:shadow-[4px_4px_0_0_#111]"></div>
+                    </div>
+
+                    <!-- 2. SHIPPING OPTIONS -->
+                    <h4 class="font-clash font-bold text-[14px] uppercase tracking-widest mb-6 border-b-2 border-foreground pb-2 inline-block" data-i18n="chk_ship_opts">OPSI PENGIRIMAN</h4>
+                    <div class="mb-12 space-y-0 border-2 border-foreground rounded-md overflow-hidden flex flex-col bg-white shadow-[4px_4px_0_0_#111]" id="shipping-method-section">
+                        <label class="p-4 cursor-pointer flex items-start justify-between border-b-2 border-foreground bg-[#fdfaf5] transition-colors courier-label group">
+                            <div class="flex items-start gap-4">
+                                <input type="radio" name="courier" value="JNE" class="mt-1 w-5 h-5 accent-[#a87c4f]" onchange="updateCourierCost('JNE', 0)" checked>
+                                <div class="flex flex-col font-satoshi"><span class="font-bold text-[15px] text-foreground uppercase tracking-widest">JNE REGULAR</span><span class="text-[13px] text-mutedDark mt-0.5 font-medium">1 - 3 hari kerja</span><span class="text-[12px] text-muted mt-1 uppercase tracking-wider">Jalur Nugraha Ekakurir</span></div>
+                            </div>
+                            <span class="font-bold text-[15px] text-foreground" id="cost-jne">Rp 15.000</span>
+                        </label>
+                        <label class="p-4 cursor-pointer flex items-start justify-between bg-white hover:bg-gray-50 transition-colors courier-label group">
+                            <div class="flex items-start gap-4">
+                                <input type="radio" name="courier" value="TIKI" class="mt-1 w-5 h-5 accent-[#a87c4f]" onchange="updateCourierCost('TIKI', -2000)">
+                                <div class="flex flex-col font-satoshi"><span class="font-bold text-[15px] text-foreground uppercase tracking-widest">TIKI REGULAR</span><span class="text-[13px] text-mutedDark mt-0.5 font-medium">2 - 4 hari kerja</span><span class="text-[12px] text-muted mt-1 uppercase tracking-wider">Citra Van Titipan Kilat</span></div>
+                            </div>
+                            <span class="font-bold text-[15px] text-foreground" id="cost-tiki">Rp 13.000</span>
+                        </label>
+                    </div>
+
+                    <!-- 3. GIFT CARDS -->
+                    <div class="bg-black text-white p-4 font-bold text-[13px] uppercase tracking-widest mb-2 flex justify-between cursor-pointer shadow-[4px_4px_0_0_#ccc]" onclick="toggleCheckoutAccordion('chk-gift-card', null)"><span data-i18n="chk_acc_gift">USE CREDITS / GIFT CARDS</span></div>
+                    <div id="chk-gift-card" class="chk-accordion-content active !border-0 !p-0 !mt-0 mb-8">
+                        <div class="border-2 border-foreground p-6 shadow-[4px_4px_0_0_#111]">
+                            <div class="flex items-center gap-3 mb-6 font-bold text-[13px] uppercase tracking-widest border-b-2 border-foreground pb-2 inline-flex"><svg xmlns="http://www.w3.org/200w/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><rect x="3" y="8" width="18" height="12"></rect><path d="M12 8v12"></path><path d="M19 12v.01"></path><path d="M19 16v.01"></path><path d="M15 12v.01"></path><path d="M15 16v.01"></path><path d="M5 12v.01"></path><path d="M5 16v.01"></path><path d="M9 12v.01"></path><path d="M9 16v.01"></path><path d="M12 8c0-3 2-4 4-2s2 5 0 6c-2 1-4-4-4-4Z"></path><path d="M12 8c0-3-2-4-4-2s-2 5 0 6c2 1 4-4 4-4Z"></path></svg><span data-i18n="chk_use_gift">USE UMBASS GIFT CARD</span></div>
+                            <div class="flex flex-col md:flex-row gap-4"><input type="text" class="checkout-input flex-[2] focus:shadow-[4px_4px_0_0_#111]" data-i18n="chk_gift_code" placeholder="Enter code"><input type="text" class="checkout-input flex-1 focus:shadow-[4px_4px_0_0_#111]" data-i18n="chk_gift_pin" placeholder="Enter Pin"><button class="bg-black text-white px-8 py-3 text-[13px] font-bold tracking-widest uppercase hover:bg-white hover:text-black hover:border-black border-2 border-transparent transition-colors shadow-[4px_4px_0_0_#111]" data-i18n="chk_btn_add">ADD</button></div>
+                        </div>
+                    </div>
+
+                    <!-- 4. NEW PAYMENT UI (Midtrans Redirect) -->
+                    <div class="mt-8 mb-12" id="payment-method-section">
+                        <h3 class="font-clash font-bold text-[20px] text-foreground mb-1">Payment</h3>
+                        <p class="font-satoshi text-[13px] text-mutedDark mb-6">All transactions are secure and encrypted.</p>
+                        <div class="border-2 border-muted rounded-lg overflow-hidden shadow-sm">
+                            <div class="p-4 border-b-2 border-muted flex justify-between items-center bg-[#fffcf8]">
+                                <span class="font-bold text-[15px] text-foreground font-satoshi">Payments via Midtrans</span>
+                                <div class="flex items-center gap-1.5">
+                                    <div class="bg-white border border-gray-200 rounded px-1.5 h-6 flex items-center justify-center"><span class="text-[10px] font-bold text-blue-800 italic">BCA</span></div>
+                                    <div class="bg-white border border-gray-200 rounded px-1 flex items-center justify-center h-6"><img src="https://i.ibb.co.com/Kcq35X27/Logo-Gopay-svg-removebg-preview.png" class="h-4 object-contain" alt="GoPay"></div>
+                                    <div class="bg-[#111] border border-gray-200 rounded px-1 flex items-center justify-center h-6"><img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" class="h-4 object-contain" alt="Mastercard"></div>
+                                    <div class="bg-white border border-gray-200 rounded px-1.5 h-6 flex items-center justify-center"><span class="text-[11px] font-bold text-mutedDark">+22</span></div>
+                                </div>
+                            </div>
+                            <div class="p-8 bg-[#f6f6f6] text-center flex flex-col items-center justify-center gap-4">
+                                <svg xmlns="http://www.w3.org/200w/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-mutedDark"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                                <p class="font-satoshi text-[14px] text-foreground font-medium">You'll be redirected to Payments via Midtrans to complete your purchase.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- PENUTUP KOLOM KIRI (Dulu ini tidak sengaja terhapus) -->
+
+                <!-- ================= KOLOM KANAN (SUMMARY) ================= -->
+                <div class="w-full lg:w-[450px] shrink-0 font-satoshi space-y-6">
+                    <div class="bg-white border-4 border-foreground p-6 md:p-8 shadow-[8px_8px_0_0_#111]">
+                        <h3 class="font-clash font-bold text-[16px] uppercase tracking-widest mb-6 pb-4 border-b-2 border-foreground" data-i18n="chk_sum_title">SUMMARY</h3>
+                        <div class="flex justify-between text-[13px] font-bold mb-4"><span class="uppercase tracking-wider" data-i18n="chk_sum_val">Value of Products</span><span id="chk-subtotal-right" class="text-right text-[15px]">Rp 0</span></div>
+                        <div id="chk-discount-row" class="flex justify-between text-[13px] mb-4 text-red-600 hidden font-bold"><span class="uppercase tracking-wider">Discount (<span id="chk-promo-label"></span>)</span><span id="chk-discount-right" class="text-right text-[15px]">- Rp 0</span></div>
+                        <div class="flex justify-between text-[13px] font-bold mb-4 pb-6 border-b-2 border-foreground"><span class="uppercase tracking-wider" data-i18n="chk_sum_ship">Shipping & Handling</span><span id="chk-shipping-right" class="text-right text-mutedDark text-[15px]" data-i18n="chk_not_calc">Rp 15.000</span></div>
+                        <div class="flex justify-between text-[14px] mb-4 font-bold uppercase tracking-widest"><span data-i18n="chk_sum_grand">Grand Total</span><span id="chk-grand-total" class="text-right text-[16px]">Rp 0</span></div>
+                        <div class="flex justify-between text-[15px] mb-10 font-bold uppercase tracking-widest bg-foreground text-white p-3 shadow-[4px_4px_0_0_#ccc]"><span data-i18n="chk_sum_due">Amount Due</span><span id="chk-amount-due" class="text-right text-[18px]">Rp 0</span></div>
+                        <button class="w-full bg-[#838282] border-2 border-transparent text-white py-5 font-bold text-[14px] uppercase tracking-widest cursor-not-allowed transition-all shadow-[4px_4px_0_0_#111] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#111]" data-i18n="chk_btn_place" id="btn-place-order" onclick="processOrder()">PLACE ORDER</button>
+                        <button class="w-full bg-white border-2 border-foreground text-foreground py-5 font-bold text-[14px] uppercase tracking-widest mt-4 hover:bg-foreground hover:text-white transition-all shadow-[4px_4px_0_0_#111] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#111]" onclick="backToCart()" data-i18n="chk_btn_back">BACK TO CART</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL INVOICE (FIXED LAYOUT) -->
+    <div id="invoice-modal" class="fixed inset-0 z-[120] bg-background/95 backdrop-blur-sm hidden overflow-y-auto">
+        <div class="min-h-screen flex items-center justify-center p-4 md:p-6 w-full">
+            <div class="bg-white border-4 border-foreground p-6 md:p-12 w-full max-w-4xl shadow-[12px_12px_0_0_#111] relative">
+                <h2 class="font-clash font-bold text-3xl md:text-5xl uppercase tracking-widest text-foreground border-b-4 border-foreground pb-4 mb-8" data-i18n="inv_title">MENUNGGU PEMBAYARAN</h2>
+                
+                <div class="bg-white border-4 border-foreground p-5 mb-8 shadow-[6px_6px_0_0_#111]">
+                    <p class="font-satoshi font-bold text-foreground text-sm md:text-base flex flex-col md:flex-row md:items-center gap-3">
+                        <svg xmlns="http://www.w3.org/200w/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span class="uppercase tracking-widest flex-1"><span data-i18n="inv_wait">Selesaikan pembayaran Anda sebelum </span> <span id="payment-timer" class="font-clash text-xl ml-1 bg-black text-white px-2 py-1 shadow-[2px_2px_0_0_#ccc]">24:00:00</span></span>
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-8">
+                        <div>
+                            <p class="font-satoshi text-[11px] font-bold text-foreground bg-gray-200 px-2 py-1 inline-block border-2 border-foreground uppercase tracking-widest mb-2 shadow-[2px_2px_0_0_#111]" data-i18n="inv_order_id">ORDER ID</p>
+                            <p class="font-clash font-bold text-3xl uppercase tracking-wider text-foreground" id="invoice-id">UMB-123456</p>
+                        </div>
+                        <div>
+                            <p class="font-satoshi text-[11px] font-bold text-foreground bg-gray-200 px-2 py-1 inline-block border-2 border-foreground uppercase tracking-widest mb-2 shadow-[2px_2px_0_0_#111]" data-i18n="inv_total">TOTAL TAGIHAN</p>
+                            <p class="font-satoshi font-bold text-4xl text-white bg-foreground p-4 border-2 border-foreground shadow-[6px_6px_0_0_#ccc] inline-block" id="invoice-total">Rp 0</p>
+                        </div>
+                        <div>
+                            <p class="font-satoshi text-[11px] font-bold text-foreground uppercase tracking-widest mb-2 border-b-2 border-foreground inline-block pb-1" data-i18n="inv_method">METODE PEMBAYARAN</p>
+                            <div class="flex items-center gap-4 bg-white border-4 border-foreground p-4 shadow-[4px_4px_0_0_#111]">
+                                <img id="invoice-payment-logo" src="" alt="Payment Method" class="h-10 object-contain">
+                            </div>
+                        </div>
+                        <div class="border-t-2 border-dashed border-foreground pt-6">
+                            <ul class="font-satoshi font-bold text-[13px] text-foreground space-y-3 list-decimal pl-5 uppercase tracking-wider">
+                                <li data-i18n="inv_step_1">Buka aplikasi E-Wallet / Mobile Banking.</li>
+                                <li data-i18n="inv_step_2">Pilih menu Scan QR atau Bayar.</li>
+                                <li data-i18n="inv_step_3">Arahkan kamera ke QR Code.</li>
+                                <li data-i18n="inv_step_4">Periksa detail pembayaran (UMBASS).</li>
+                                <li data-i18n="inv_step_5">Masukkan PIN untuk konfirmasi.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center border-4 border-foreground p-8 bg-[#f2f2f2] shadow-[8px_8px_0_0_#111]">
+                        <p class="font-satoshi font-bold text-[13px] bg-black text-white px-4 py-2 uppercase tracking-widest mb-8 border-2 border-white shadow-[4px_4px_0_0_#111] text-center" data-i18n="inv_scan">SCAN QR CODE UNTUK MEMBAYAR</p>
+                        <div class="w-56 h-56 bg-white border-4 border-foreground p-3 shadow-[6px_6px_0_0_#111] mb-8 hover:-translate-y-2 hover:shadow-[10px_10px_0_0_#111] transition-all">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=UMBASS-PAYMENT-SIMULATION" alt="QR Code" class="w-full h-full object-cover mix-blend-multiply">
+                        </div>
+                        <p class="font-clash font-bold text-sm text-foreground text-center uppercase tracking-widest border-t-2 border-b-2 border-foreground py-2 w-full">NMID: ID1029384756UMB</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-6 mt-12 pt-8 border-t-4 border-foreground">
+                    <button id="btn-confirm-payment" onclick="confirmPayment()" class="flex-[2] bg-black text-white py-5 font-satoshi font-bold text-[15px] uppercase tracking-widest hover:bg-white hover:text-black hover:border-black border-4 border-transparent transition-all shadow-[6px_6px_0_0_#ccc] hover:shadow-[4px_4px_0_0_#111]" data-i18n="inv_btn_confirm">SAYA SUDAH MEMBAYAR</button>
+                    <button onclick="closeInvoice()" class="flex-1 bg-white border-4 border-foreground text-foreground py-5 font-satoshi font-bold text-[15px] uppercase tracking-widest hover:bg-foreground hover:text-white transition-all shadow-[6px_6px_0_0_#111]" data-i18n="inv_btn_home">KEMBALI</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL STATUS PESANAN (REFINED BRUTALISM) -->
+    <div id="order-status-modal" class="fixed inset-0 z-[130] bg-background hidden overflow-y-auto">
+        <div class="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b-4 border-foreground py-6 px-6 md:px-12 flex items-center justify-between">
+            <h1 class="font-clash font-bold text-2xl md:text-3xl tracking-tightest uppercase text-foreground absolute left-1/2 -translate-x-1/2">UMBASS</h1>
+            <button onclick="closeOrderStatus()" class="ml-auto text-foreground hover:text-muted transition-colors border-2 border-transparent hover:border-foreground p-1">
+                <svg xmlns="http://www.w3.org/200w/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 md:px-12 py-12 lg:py-16 min-h-screen flex flex-col">
+            <div class="mb-12 text-center md:text-left border-b-4 border-foreground pb-6">
+                <h2 class="font-clash font-bold text-4xl md:text-6xl uppercase tracking-widest text-foreground" data-i18n="os_title">STATUS PESANAN</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Kiri: Timeline Progress -->
+                <div class="lg:col-span-2 bg-white border-4 border-foreground p-6 md:p-12 shadow-[12px_12px_0_0_#111] relative">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12 pb-8 border-b-4 border-foreground">
+                        <span class="font-satoshi font-bold text-[15px] text-foreground uppercase tracking-widest bg-gray-200 px-3 py-1 border-2 border-foreground" data-i18n="os_status_lbl">STATUS SAAT INI:</span>
+                        <span class="font-clash font-bold text-lg md:text-2xl text-white uppercase flex items-center gap-3 bg-black px-5 py-3 border-2 border-foreground shadow-[4px_4px_0_0_#ccc]">
+                            <svg xmlns="http://www.w3.org/200w/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <span id="os-current-status" data-i18n="os_status_val">PEMBAYARAN BERHASIL</span>
+                        </span>
+                    </div>
+
+                    <!-- Vertical Timeline Brutalist -->
+                    <div class="relative space-y-14 py-4">
+                        <div class="absolute left-[16px] top-6 bottom-6 w-1.5 bg-foreground z-0"></div>
+
+                        <!-- Step 1: Placed -->
+                        <div class="relative pl-14 md:pl-20 z-10">
+                            <div class="absolute left-0 top-0 w-9 h-9 bg-black flex items-center justify-center border-2 border-foreground shadow-[3px_3px_0_0_#ccc]">
+                                <svg class="text-white w-5 h-5" xmlns="http://www.w3.org/200w/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <h4 class="font-clash font-bold text-2xl uppercase text-foreground leading-none" data-i18n="os_step1">Pesanan Dibuat</h4>
+                            <p class="font-satoshi font-bold text-sm text-foreground bg-gray-100 border-2 border-foreground inline-block px-2 py-1 mt-3 tracking-widest uppercase shadow-[2px_2px_0_0_#111]" id="os-date-1">...</p>
+                        </div>
+                        
+                        <!-- Step 2: Paid -->
+                        <div class="relative pl-14 md:pl-20 z-10">
+                            <div class="absolute left-0 top-0 w-9 h-9 bg-black flex items-center justify-center border-2 border-foreground shadow-[3px_3px_0_0_#ccc]">
+                                <svg class="text-white w-5 h-5" xmlns="http://www.w3.org/200w/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                            <h4 class="font-clash font-bold text-2xl uppercase text-foreground leading-none" data-i18n="os_step2">Pembayaran Dikonfirmasi</h4>
+                            <p class="font-satoshi font-bold text-sm text-foreground bg-gray-100 border-2 border-foreground inline-block px-2 py-1 mt-3 tracking-widest uppercase shadow-[2px_2px_0_0_#111]" id="os-date-2">...</p>
+                            <div class="mt-5 border-4 border-foreground p-4 max-w-sm bg-[#f2f2f2] shadow-[4px_4px_0_0_#111]">
+                                <p class="font-satoshi text-[13px] text-foreground font-bold uppercase tracking-widest flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                    Bank Transfer / QRIS Confirmed
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Processing -->
+                        <div class="relative pl-14 md:pl-20 z-10">
+                            <div class="absolute left-0 top-0 w-9 h-9 bg-white border-4 border-foreground flex items-center justify-center shadow-[3px_3px_0_0_#111]">
+                                <div class="w-3 h-3 bg-foreground animate-ping border border-black"></div>
+                            </div>
+                            <h4 class="font-clash font-bold text-2xl uppercase text-foreground leading-none" data-i18n="os_step3">Pesanan Diproses</h4>
+                            <p class="font-satoshi font-bold text-[15px] text-foreground mt-3 uppercase tracking-wider border-l-4 border-foreground pl-3" data-i18n="os_step3_desc">Menunggu penjual memproses pesanan Anda.</p>
+                        </div>
+
+                        <!-- Step 4: Shipped -->
+                        <div class="relative pl-14 md:pl-20 opacity-40 z-10">
+                            <div class="absolute left-0 top-0 w-9 h-9 bg-white border-4 border-foreground"></div>
+                            <h4 class="font-clash font-bold text-2xl uppercase text-foreground leading-none" data-i18n="os_step4">Sedang Dikirim</h4>
+                            <div class="mt-5 grid grid-cols-2 gap-4 max-w-sm border-4 border-foreground p-5">
+                                <div>
+                                    <p class="font-satoshi text-[11px] text-foreground font-bold tracking-widest uppercase mb-1 border-b-2 border-foreground inline-block" data-i18n="os_courier">KURIR</p>
+                                    <p id="os-courier-name" class="font-clash text-lg font-bold text-foreground uppercase tracking-wider mt-1">JNE REG</p>
+                                </div>
+                                <div>
+                                    <p class="font-satoshi text-[11px] text-foreground font-bold tracking-widest uppercase mb-1 border-b-2 border-foreground inline-block" data-i18n="os_resi">NO. RESI</p>
+                                    <br>
+                                    <p class="font-clash text-sm font-bold text-red-600 bg-red-100 border-2 border-red-600 px-2 py-1 mt-1 uppercase tracking-wider inline-block shadow-[2px_2px_0_0_#dc2626]">INFO VIA WA</p>
+                                    <p class="font-satoshi text-[10px] text-mutedDark mt-2 font-bold uppercase tracking-widest">Admin akan mengirimkan resi ke nomor Anda.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Delivered -->
+                        <div class="relative pl-14 md:pl-20 opacity-40 z-10">
+                            <div class="absolute left-0 top-0 w-9 h-9 bg-white border-4 border-foreground"></div>
+                            <h4 class="font-clash font-bold text-2xl uppercase text-foreground leading-none" data-i18n="os_step5">Pesanan Selesai</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Ringkasan & Aksi -->
+                <div class="flex flex-col gap-8">
+                    <div class="bg-white border-4 border-foreground p-0 rounded-none flex flex-col relative shadow-[8px_8px_0_0_#111]">
+                        <div class="bg-foreground text-white p-5 border-b-4 border-foreground">
+                            <h3 class="font-clash font-bold text-xl tracking-widest uppercase text-center" data-i18n="chk_sum_title">SUMMARY</h3>
+                        </div>
+                        <div class="p-6 md:p-8 bg-[#fafafa]">
+                            <div class="mb-8 border-b-4 border-foreground pb-6">
+                                <p class="font-satoshi text-[12px] font-bold text-foreground uppercase tracking-widest mb-2 bg-gray-200 px-2 py-1 inline-block border-2 border-foreground shadow-[2px_2px_0_0_#111]" data-i18n="os_order_id">ID PESANAN</p>
+                                <p class="font-clash font-bold text-3xl uppercase text-foreground" id="os-final-id">UMB-...</p>
+                            </div>
+                            <div class="mb-10">
+                                <p class="font-satoshi text-[12px] font-bold text-foreground uppercase tracking-widest mb-2 bg-gray-200 px-2 py-1 inline-block border-2 border-foreground shadow-[2px_2px_0_0_#111]" data-i18n="os_total">TOTAL PEMBAYARAN</p>
+                                <p class="font-satoshi font-bold text-4xl text-foreground" id="os-final-total">Rp...</p>
+                            </div>
+                            
+                            <!-- BRUTALIST BARCODE -->
+                            <div class="w-full h-16 mb-10 border-t-4 border-b-4 border-foreground barcode-pattern" aria-hidden="true"></div>
+
+                            <!-- TOMBOL UNDUH INVOICE (Diperbarui untuk Midtrans PDF) -->
+<a id="btn-download-invoice" href="#" target="_blank" class="w-full flex items-center justify-center gap-4 border-4 border-foreground bg-white text-foreground font-clash font-bold text-[15px] uppercase px-4 py-5 hover:bg-black hover:text-white transition-all shadow-[6px_6px_0_0_#111] pointer-events-none opacity-50">
+    <span data-i18n="os_btn_invoice">UNDUH INVOICE</span>
+    <svg xmlns="http://www.w3.org/200w/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+</a>
+                        </div>
+                    </div>
+
+                    <button onclick="closeOrderStatus()" class="w-full bg-white border-4 border-foreground text-foreground font-clash font-bold text-[16px] tracking-widest uppercase py-6 shadow-[8px_8px_0_0_#111] hover:translate-y-[4px] hover:translate-x-[4px] hover:shadow-[4px_4px_0_0_#111] hover:bg-foreground hover:text-white transition-all" data-i18n="os_btn_home">
+                        KEMBALI BELANJA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[100] bg-background hidden overflow-y-auto">
+        <div class="bg-background/95 backdrop-blur-md sticky top-0 z-50 pt-10 pb-6 px-6 md:px-12 flex flex-col items-center justify-center border-b-2 border-foreground">
+            <button onclick="closeProduct()" class="absolute left-6 md:left-12 top-10 flex items-center gap-2 text-foreground font-satoshi font-bold text-sm uppercase px-4 py-2 border-2 border-foreground hover:bg-foreground hover:text-white transition-all shadow-[2px_2px_0_0_#111]">
+                <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="m15 18-6-6 6-6"/></svg> <span data-i18n="cart_back">Kembali</span>
+            </button>
+            <h2 class="font-clash font-bold text-2xl md:text-3xl text-foreground uppercase tracking-widest" data-i18n="modal_title_text">Product Details</h2>
+            <div class="font-satoshi font-bold text-xs text-mutedDark mt-3 flex gap-2 uppercase tracking-widest">
+                <span class="hover:text-foreground cursor-pointer transition-colors" data-i18n="cart_home">Home</span> &raquo; 
+                <span class="hover:text-foreground cursor-pointer transition-colors" data-i18n="modal_prod">Products</span> &raquo; 
+                <span class="text-foreground" data-i18n="modal_details">Product Details</span>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-6 md:px-12 py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 mb-24">
+                
+                <div class="space-y-4">
+                    <div class="aspect-square bg-white overflow-hidden border-4 border-foreground shadow-[8px_8px_0_0_#111]">
+                        <img id="modal-img-main" src="" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="grid grid-cols-4 gap-4 pt-4">
+                        <div class="aspect-square bg-white overflow-hidden border-4 border-foreground cursor-pointer transition-all shadow-[4px_4px_0_0_#111]" onclick="changeMainImage(this)">
+                            <img id="modal-thumb-1" src="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="aspect-square bg-white overflow-hidden border-4 border-transparent hover:border-foreground cursor-pointer transition-all hover:shadow-[4px_4px_0_0_#111]" onclick="changeMainImage(this)">
+                            <img id="modal-thumb-2" src="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="aspect-square bg-white overflow-hidden border-4 border-transparent hover:border-foreground cursor-pointer transition-all hover:shadow-[4px_4px_0_0_#111]" onclick="changeMainImage(this)">
+                            <img id="modal-thumb-3" src="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="aspect-square bg-white overflow-hidden border-4 border-transparent hover:border-foreground cursor-pointer transition-all hover:shadow-[4px_4px_0_0_#111]" onclick="changeMainImage(this)">
+                            <img id="modal-thumb-4" src="" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col pt-4">
+                    <h1 id="modal-title" class="font-clash font-bold text-3xl lg:text-5xl text-foreground uppercase tracking-widest border-b-4 border-foreground pb-4 inline-block">Loading...</h1>
+                    
+                    <div class="flex items-center gap-4 mt-6 mb-8">
+                        <span id="modal-price" class="font-satoshi font-bold text-white bg-red-600 border-2 border-red-800 shadow-[4px_4px_0_0_#800] px-4 py-2 text-2xl">Rp -</span>
+                        <span id="modal-price-coret" class="font-satoshi font-bold text-mutedDark line-through text-lg">Rp -</span>
+                    </div>
+
+                    <div class="mb-10 border-t-2 border-b-2 border-foreground py-6">
+                        <h3 class="font-satoshi font-bold text-sm mb-3 text-foreground uppercase tracking-widest bg-gray-200 inline-block px-2 py-1 border-2 border-foreground shadow-[2px_2px_0_0_#111]" data-i18n="modal_desc_label">Description</h3>
+                        <p class="font-satoshi text-[14px] text-foreground leading-relaxed font-medium">
+                            <span id="modal-desc-title" class="font-bold">...</span> 
+                            <span data-i18n="desc_suffix">Dimention : 35x15x27 Material :Togo Leather Detail Hardware : GHW=Gold Hardware PHW=Palladium/Silver Hardware Comes : -Hardbox + Ribbon -Dustbag -Thankyou Card. Selamat datang di toko UMBASS Store! UMBASS merupakan brand berasal dari Indonesia.</span>
+                        </p>
+                    </div>
+
+                    <div class="mb-10">
+                        <div class="flex items-center gap-2 mb-4">
+                            <h3 class="font-satoshi font-bold text-sm text-foreground uppercase tracking-widest" data-i18n="modal_color_label">Color</h3>
+                            <span class="font-satoshi text-xs font-bold text-mutedDark uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-mutedDark/50 shadow-[1px_1px_0_0_#ccc]">Stok: <span id="modal-stock-count" class="text-foreground dynamic-stock-display">...</span></span>
+                        </div>
+                        <div class="flex flex-wrap gap-3" id="modal-color-container">
+                            <!-- Tombol Warna dinamis akan masuk ke sini -->
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-stretch gap-6 mb-8">
+                        <div class="flex items-center border-4 border-foreground shadow-[4px_4px_0_0_#111] bg-white">
+                            <button onclick="decreaseQty()" class="px-5 py-3 text-foreground font-bold hover:bg-black hover:text-white transition-colors text-lg">-</button>
+                            <span id="modal-qty" class="px-5 py-3 font-satoshi text-lg font-bold border-l-2 border-r-2 border-foreground min-w-[4rem] text-center">1</span>
+                            <button onclick="increaseQty()" class="px-5 py-3 text-foreground font-bold hover:bg-black hover:text-white transition-colors text-lg">+</button>
+                        </div>
+                        <button onclick="addToCart()" class="flex-1 bg-black text-white px-8 py-3 font-satoshi font-bold text-[15px] uppercase tracking-widest border-4 border-black hover:bg-white hover:text-black transition-all shadow-[6px_6px_0_0_#111]" data-i18n="modal_oos">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPESIFIKASI PRODUK (MATCHING SCREENSHOTS) -->
+            <div class="max-w-4xl mx-auto relative pb-24 space-y-16">
+                <!-- Specifications -->
+                <div class="bg-white border-4 border-foreground shadow-[8px_8px_0_0_#111] overflow-hidden">
+                    <div class="bg-gray-50 p-4 border-b-2 border-gray-200">
+                        <h3 class="font-satoshi font-bold text-[16px] text-foreground" data-i18n="modal_spec_title">Spesifikasi Produk</h3>
+                    </div>
+                    
+                    <div class="p-6 md:p-8">
+                        <!-- SPESIFIKASI KIRANA -->
+                        <div id="spec-kirana" class="hidden font-satoshi text-[14px]">
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_cat">Kategori</div><div class="flex-1 text-foreground" data-i18n="spec_cat_kirana">Sho > Tas Wanita > Tote Bag > Tote Bag</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_brand">Merek</div><div class="flex-1 text-foreground">Umbass Indonesia</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_set">Set Tas</div><div class="flex-1 text-foreground" data-i18n="spec_set_yes">Ya</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_closure">Penutup Tas</div><div class="flex-1 text-foreground" data-i18n="spec_val_4">Resleting</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_texture">Tekstur Kulit</div><div class="flex-1 text-foreground" data-i18n="spec_val_5">Timbul</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_finish">Tampilan Kulit</div><div class="flex-1 text-foreground" data-i18n="spec_mengkilap">Mengkilap</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_origin">Asal Produk</div><div class="flex-1 text-foreground" data-i18n="spec_val_9">Indonesia</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_custom">Produk Custom</div><div class="flex-1 text-foreground" data-i18n="spec_set_no">Tidak</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_halal">Sertifikat Halal</div><div class="flex-1 text-foreground" data-i18n="spec_ada">Ada</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_mat">Bahan</div><div class="flex-1 text-foreground">Miniso Leather</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_pattern">Motif</div><div class="flex-1 text-foreground" data-i18n="spec_motif_kirana">berstektur, efek glossy tipis</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_type">Jenis Kulit</div><div class="flex-1 text-foreground">Miniso Leather</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_style">Model Tas</div><div class="flex-1 text-foreground" data-i18n="spec_model_kirana">tote bag</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_size">Ukuran Tas</div><div class="flex-1 text-foreground" data-i18n="spec_ukuran_kirana">tote bag berukuran besar</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_ships">Dikirim Dari</div><div class="flex-1 text-foreground" data-i18n="spec_val_19">KOTA JAKARTA SELATAN</div></div>
+                        </div>
+
+                        <!-- SPESIFIKASI LUNA -->
+                        <div id="spec-luna" class="hidden font-satoshi text-[14px]">
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_cat">Kategori</div><div class="flex-1 text-foreground" data-i18n="spec_cat_luna">Shopee > Tas Wanita > Tas Selempang & Bahu Wanita</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_brand">Merek</div><div class="flex-1 text-foreground">Umbass Indonesia</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_closure">Penutup Tas</div><div class="flex-1 text-foreground" data-i18n="spec_val_4">Resleting</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_texture">Tekstur Kulit</div><div class="flex-1 text-foreground" data-i18n="spec_val_5">Timbul</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_pattern">Motif</div><div class="flex-1 text-foreground" data-i18n="spec_motif_luna">Polos, Kulit Jeruk</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_origin">Asal Produk</div><div class="flex-1 text-foreground" data-i18n="spec_val_9">Indonesia</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_occ">Acara</div><div class="flex-1 text-foreground" data-i18n="spec_val_10">Kasual</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_set">Set Tas</div><div class="flex-1 text-foreground" data-i18n="spec_set_no">Tidak</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_custom">Produk Custom</div><div class="flex-1 text-foreground" data-i18n="spec_set_no">Tidak</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_mystery">Mystery Box</div><div class="flex-1 text-foreground" data-i18n="spec_set_yes">Ya</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_mat">Bahan</div><div class="flex-1 text-foreground">Mild Leather</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_season">Musim</div><div class="flex-1 text-foreground" data-i18n="spec_val_14">Semua Musim</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_finish">Tampilan Kulit</div><div class="flex-1 text-foreground" data-i18n="spec_val_15">Grain</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_type">Jenis Kulit</div><div class="flex-1 text-foreground">Mild Leather</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_style">Model Tas</div><div class="flex-1 text-foreground" data-i18n="spec_val_17">Crossbody / Shoulder Bag</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_size">Ukuran Tas</div><div class="flex-1 text-foreground" data-i18n="spec_val_18">Sedang</div></div>
+                            <div class="flex py-3"><div class="w-56 shrink-0 text-mutedDark" data-i18n="spec_ships">Dikirim Dari</div><div class="flex-1 text-foreground" data-i18n="spec_val_19">Kota Jakarta Selatan</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Long Description -->
+                <div class="bg-white border-4 border-foreground p-8 md:p-12 shadow-[8px_8px_0_0_#111]">
+                    <h3 class="font-clash font-bold text-2xl text-foreground mb-10 border-b-4 border-foreground pb-2 inline-block uppercase tracking-widest" data-i18n="long_desc_title">Product Description</h3>
+                    
+                    <!-- DESKRIPSI KIRANA TOTE BAG -->
+                    <div id="desc-kirana" class="hidden text-foreground space-y-6 text-[15px] font-satoshi leading-relaxed font-medium">
+                        <p class="font-bold text-foreground text-lg uppercase tracking-wider" data-i18n="k_desc_title">KIRANA TOTE BAG – UMBASS</p>
+                        
+                        <p data-i18n="k_desc_p1">Tampil elegan dan fungsional dengan KIRANA TOTE BAG dari UMBASS. Tas ini dirancang untuk menunjang aktivitas harian dengan desain modern dan praktis. Dilengkapi sling bag adjustable yang dapat dilepas dan dipasang dengan mudah, sehingga bisa digunakan sebagai tote bag maupun sling bag sesuai kebutuhan dan gaya kamu.</p>
+                        
+                        <p data-i18n="k_desc_p2">Menggunakan bahan Miniso (kulit sintetis) berkualitas yang kuat, tahan lama, dan mudah dibersihkan. Warna maroon, black, cream memberikan kesan mewah, elegan, dan cocok dipadukan dengan berbagai outfit, baik kasual maupun semi-formal.</p>
+                        
+                        <div class="pt-2">
+                            <p class="mb-2" data-i18n="k_desc_dt_title">Detail Produk:</p>
+                            <ul class="space-y-1">
+                                <li data-i18n="k_desc_dt_1">Brand: UMBASS</li>
+                                <li data-i18n="k_desc_dt_2">Nama Produk: KIRANA TOTE BAG</li>
+                                <li data-i18n="k_desc_dt_3">Jenis: Tote Bag + Sling Bag Adjustable (lepas pasang)</li>
+                                <li data-i18n="k_desc_dt_4">Warna: Maroon, Cream, Black</li>
+                                <li data-i18n="k_desc_dt_5">Bahan: Miniso (kulit sintetis)</li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-2">
+                            <p class="mb-2" data-i18n="k_desc_dim_title">Dimensi:</p>
+                            <ul class="space-y-1">
+                                <li data-i18n="k_desc_dim_1">Panjang: 29 cm</li>
+                                <li data-i18n="k_desc_dim_2">Lebar: 13 cm</li>
+                                <li data-i18n="k_desc_dim_3">Tinggi: 32 cm</li>
+                                <li data-i18n="k_desc_dim_4">Berat Produk : 600 Gram</li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-4 space-y-4">
+                            <p data-i18n="k_desc_f1">Desain stylish, ringan, dan nyaman digunakan</p>
+                            <p data-i18n="k_desc_f2">Pilihan tepat untuk kamu yang menginginkan tas multifungsi, elegan, dan praktis untuk berbagai aktivitas.</p>
+                        </div>
+                    </div>
+
+                    <!-- DESKRIPSI LUNA BAG -->
+                    <div id="desc-luna" class="hidden text-foreground space-y-6 text-[15px] font-satoshi leading-relaxed font-medium">
+                        <p class="font-bold text-foreground text-lg uppercase tracking-wider" data-i18n="long_desc_1">UMBASS LUNA BAG Dengan Plus Tali Selempang | Black • Taupe • Burgundy</p>
+                        <p data-i18n="long_desc_2">Umbass Luna Bag hadir dalam tiga pilihan warna yang dirancang untuk melengkapi karakter dan gaya yang berbeda, tanpa menghilangkan identitas utamanya: clean, elegant, dan premium.</p>
+                        <p data-i18n="long_desc_3">Mengusung structured silhouette, dipadukan dengan tekstur kulit sintetis grain serta sentuhan aksesoris warna emas, Luna Bag memberikan tampilan yang refined dan modern tanpa terlihat berlebihan.</p>
+                        <p data-i18n="long_desc_4">Dirancang dengan bentuk yang compact namun tetap nyaman digunakan untuk aktivitas harian. Dapat dibawa menggunakan handle maupun tali selempang yang sudah termasuk di dalam pembelian untuk fleksibilitas penggunaan.</p>
+                        <p class="font-bold uppercase tracking-wider mt-8" data-i18n="long_desc_5">Pilih warna yang paling sesuai dengan gayamu:</p>
+                        <ul class="space-y-3 bg-[#f2f2f2] p-6 border-l-4 border-foreground">
+                            <li data-i18n="long_desc_6"><strong class="text-foreground uppercase">Black</strong> — klasik, clean, dan selalu terlihat elegan</li>
+                            <li data-i18n="long_desc_7"><strong class="text-foreground uppercase">Taupe</strong> — soft, timeless, dan mudah dipadukan untuk berbagai tampilan</li>
+                            <li data-i18n="long_desc_8"><strong class="text-foreground uppercase">Burgundy</strong> — rich, berkarakter, dan memberi sentuhan lebih statement namun tetap refined</li>
+                        </ul>
+                        <p class="pt-6 font-bold uppercase tracking-wider" data-i18n="long_desc_9">Kenapa wajib pilih Luna Bag?</p>
+                        <ul class="space-y-2 list-disc pl-6 font-bold">
+                            <li data-i18n="long_desc_10">Sudah termasuk tali selempang</li>
+                            <li data-i18n="long_desc_11">Bisa digunakan sebagai hand bag / shoulder bag / crossbody bag</li>
+                            <li data-i18n="long_desc_12">Tersedia dalam 3 pilihan warna premium yang mudah dipadukan dengan berbagai outfit</li>
+                            <li data-i18n="long_desc_13">Material kulit sintetis dengan tampilan dan tekstur premium</li>
+                            <li data-i18n="long_desc_14">Detail aksesoris warna emas yang memperkuat kesan elegan</li>
+                            <li data-i18n="long_desc_15">Desain minimalis dan versatile untuk berbagai kesempatan</li>
+                        </ul>
+
+                        <div class="pt-6">
+                            <p class="mb-4" data-i18n="l_desc_cocok">Cocok digunakan untuk:</p>
+                            <ul class="space-y-2">
+                                <li data-i18n="l_desc_c1">Daily activity</li>
+                                <li data-i18n="l_desc_c2">Casual outing</li>
+                                <li data-i18n="l_desc_c3">Brunch & coffee date</li>
+                                <li data-i18n="l_desc_c4">Office casual</li>
+                                <li data-i18n="l_desc_c5">Traveling ringan</li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-8">
+                            <p class="mb-4" data-i18n="long_desc_16">Spesifikasi Produk</p>
+                            <ul class="space-y-2">
+                                <li data-i18n="ld_li_1">Brand : UMBASS</li>
+                                <li data-i18n="ld_li_2">Model : Luna Bag</li>
+                                <li data-i18n="ld_li_3">Berat : ±730 g</li>
+                                <li data-i18n="ld_li_4">Dimensi :</li>
+                                <li class="pl-4" data-i18n="ld_li_4_1">Tinggi : 16 cm</li>
+                                <li class="pl-4" data-i18n="ld_li_4_2">Panjang : 27 cm</li>
+                                <li class="pl-4" data-i18n="ld_li_4_3">Lebar : 9 cm</li>
+                                <li data-i18n="ld_li_5">Varian Warna : Black / Taupe / Burgundy</li>
+                                <li data-i18n="ld_li_6">Material : Mild Leather</li>
+                                <li data-i18n="ld_li_7">Tekstur : Grain / Timbul</li>
+                                <li data-i18n="ld_li_8">Penutup : Double Resleting</li>
+                                <li data-i18n="ld_li_9">Ukuran : Sedang</li>
+                            </ul>
+                        </div>
+                        <p class="pt-4" data-i18n="l_desc_footer">Karena gaya yang elegan tidak selalu harus berlebihan.</p>
+                        
+                        <div class="bg-black text-white p-4 mt-8 font-bold text-xs uppercase tracking-widest">
+                            <p data-i18n="long_desc_20">Disclaimer: Kami berupaya menampilkan visual produk seakurat mungkin. Namun, terdapat kemungkinan perbedaan warna dalam batas toleransi normal yang dipengaruhi oleh pencahayaan, proses editing, dan tampilan layar perangkat.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="fixed inset-0 z-[100] bg-white hidden flex items-center justify-center p-6">
+        <button onclick="closeLogin()" class="absolute top-8 right-8 text-foreground border-2 border-transparent hover:border-foreground p-1 transition-colors">
+            <svg xmlns="http://www.w3.org/200w/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+
+        <div class="w-full max-w-xl border-4 border-foreground p-12 lg:p-16 shadow-[12px_12px_0_0_#111]">
+            <div class="flex items-center gap-4 mb-10 border-b-4 border-foreground pb-4">
+                <svg xmlns="http://www.w3.org/200w/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                <h2 class="font-clash font-bold text-4xl tracking-widest uppercase text-foreground" data-i18n="login_title">Hi There!</h2>
+            </div>
+
+            <div class="mb-10">
+                <label class="block font-satoshi font-bold text-[15px] uppercase tracking-widest text-foreground mb-4" data-i18n="login_req">
+                    Please Enter Your Email Or Phone Number <span class="text-red-600 text-xl">*</span>
+                </label>
+                <input type="text" id="login-input" onkeypress="if(event.key==='Enter') processLogin()" data-i18n="login_placeholder" placeholder="Enter your email or phone number" class="w-full border-4 border-foreground px-5 py-4 font-satoshi text-[16px] font-bold focus:outline-none focus:shadow-[6px_6px_0_0_#111] transition-shadow">
+                <p class="font-satoshi font-bold text-[12px] uppercase tracking-wider text-mutedDark mt-4" data-i18n="login_desc">phone number should be entered in the format <span class="text-white bg-red-600 px-2 py-0.5 ml-1 border-2 border-red-800">8xxx</span>.</p>
+            </div>
+
+            <button onclick="processLogin()" class="w-full bg-black text-white font-clash font-bold text-[18px] tracking-widest uppercase py-5 hover:bg-white hover:text-black border-4 border-black transition-all shadow-[6px_6px_0_0_#111]" data-i18n="login_btn">
+                CONTINUE
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // TRANSLATION LOGIC
+        const translations = {
+            id: {
+                "search_placeholder": "Cari nama produk...",
+                "signin_reg": "Sign In/Register",
+                "help_btn": "Help",
+                "concept_1_title": "Keanggunan Modern",
+                "concept_1_desc": "Siluet bersih dan detail yang terukur menciptakan tampilan yang elegan untuk wanita modern.",
+                "concept_2_title": "Fungsional untuk Setiap Hari",
+                "concept_2_desc": "Setiap kompartemen, ukuran, dan bentuk dirancang untuk mendukung aktivitas harian dengan lebih praktis.",
+                "concept_3_title": "Kualitas Tahan Lama",
+                "concept_3_desc": "Material pilihan dan konstruksi yang presisi menghadirkan kualitas yang dapat diandalkan dalam jangka panjang.",
+                "katalog_title": "Etalase",
+                "katalog_desc": "Setiap koleksi dibuat untuk melengkapi gaya hidup modern melalui desain yang sederhana, fungsional, dan berkelas.",
+                "katalog_header_kirana": "Kirana Tote Bag",
+                "katalog_header_luna": "Luna Bag",
+                "p_kirana_cream": "Cream Tote Bag",
+                "p_kirana_red": "Red Tote Bag",
+                "p_kirana_black": "Black Tote Bag",
+                "p_luna_taupe": "Taupe Bag",
+                "p_luna_black": "Black Bag",
+                "p_luna_burgundy": "Burgundy Bag",
+                "follow_us": "Ikuti kami",
+                "category_title": "Kategori",
+                "contact_info": "Info Kontak",
+                "copyright": "&copy; 2026 UMBASS INDONESIA.",
+                
+                // CART TRANSLATIONS
+                "cart_back": "Kembali",
+                "cart_title": "Keranjang",
+                "cart_home": "Home",
+                "cart_cart": "Carts",
+                "cart_items_count": "Barang",
+                "cart_img": "Image",
+                "cart_prod": "Product Name",
+                "cart_product": "Produk",
+                "cart_uprice": "Harga",
+                "cart_price": "Harga",
+                "cart_qty": "Jumlah",
+                "cart_tprice": "Subtotal",
+                "cart_action": "Action",
+                "cart_nodata": "Keranjang masih kosong.",
+                "cart_summary": "Ringkasan Pesanan",
+                "cart_promo_code": "Kode Promo",
+                "cart_promo_placeholder": "Masukkan kode promo",
+                "cart_apply": "Terapkan",
+                "cart_subtotal": "Subtotal Produk",
+                "cart_shipping": "Biaya Pengiriman",
+                "shipping_dest": "Tujuan Pengiriman",
+                "select_prov": "Pilih Provinsi Tujuan...",
+                "cart_free": "-",
+                "cart_est_total": "Jumlah Estimasi:",
+                "cart_tax_note": "Termasuk biaya pekerjaan dan pajak",
+                "shipping_desc": "Shipping options will be updated during checkout.",
+                "continue_btn": "Lanjut Belanja",
+                "cart_checkout": "Lanjutkan Ke Pembayaran",
+                "cart_free_shipping": "Gratis pengiriman standar untuk semua pesanan",
+                "cart_free_returns": "Pengembalian tanpa repot dalam waktu 30 hari",
+                
+                // CHECKOUT TRANSLATIONS
+                "chk_title_secure": "SECURE CHECKOUT",
+                "chk_acc_order": "DETAIL PESANAN",
+                "chk_tbl_gift": "GIFTWRAP",
+                "chk_acc_addr": "ALAMAT DAN PENGIRIMAN",
+                "chk_req_fields": "* Bagian ini wajib diisi.",
+                "chk_fname": "Nama depan *",
+                "chk_lname": "Nama belakang *",
+                "chk_loc": "Lokasi: Indonesia (ID)",
+                "chk_addr": "Alamat Lengkap *",
+                "chk_zip": "Kode Pos *",
+                "chk_prov": "Provinsi *",
+                "chk_city": "Kota *",
+                "chk_dist": "Wilayah *",
+                "chk_phone": "Nomor ponsel *",
+                "chk_email": "Alamat email *",
+                "chk_ship_opts": "OPSI PENGIRIMAN & PENANGANAN",
+                "chk_acc_gift": "GUNAKAN KARTU HADIAH",
+                "chk_use_gift": "GUNAKAN KARTU HADIAH UMBASS",
+                "chk_gift_code": "Masukkan kode",
+                "chk_gift_pin": "Masukkan Pin",
+                "chk_btn_add": "TAMBAHKAN",
+                "chk_acc_pay": "METODE PEMBAYARAN",
+                "chk_pay_ewallet": "E-Wallet / QRIS",
+                "chk_sum_title": "RINGKASAN",
+                "chk_sum_val": "Nilai Produk",
+                "chk_sum_ship": "Pengiriman & Penanganan",
+                "chk_not_calc": "Belum dihitung",
+                "chk_sum_grand": "Total Keseluruhan",
+                "chk_sum_due": "Jumlah Tagihan",
+                "chk_btn_place": "BUAT PESANAN",
+                "chk_btn_back": "KEMBALI KE KERANJANG",
+
+                // MODAL ALAMAT TRANSLATIONS
+                "chk_new_addr_title": "ALAMAT PENGIRIMAN",
+                "create_new_addr": "BUAT ALAMAT BARU",
+                "chk_contact": "INFORMASI KONTAK",
+                "chk_save_address": "SIMPAN DI BUKU ALAMAT",
+                "chk_use_default": "GUNAKAN SEBAGAI ALAMAT PENGIRIMAN DEFAULT SAYA",
+                "chk_use_this_addr": "GUNAKAN ALAMAT INI",
+                "chk_select_from_book": "PILIH DARI BUKU ALAMAT",
+                "input_required": "INPUT MOHON DIISI.",
+
+                // INVOICE TRANSLATIONS
+                "inv_title": "Menunggu Pembayaran",
+                "inv_wait": "Selesaikan pembayaran Anda sebelum ",
+                "inv_order_id": "ORDER ID",
+                "inv_total": "TOTAL TAGIHAN",
+                "inv_method": "METODE PEMBAYARAN",
+                "inv_step_1": "Buka aplikasi E-Wallet / Mobile Banking.",
+                "inv_step_2": "Pilih menu Scan QR atau Bayar.",
+                "inv_step_3": "Arahkan kamera ke QR Code.",
+                "inv_step_4": "Periksa detail pembayaran (UMBASS).",
+                "inv_step_5": "Masukkan PIN untuk konfirmasi.",
+                "inv_scan": "SCAN QR CODE UNTUK MEMBAYAR",
+                "inv_btn_confirm": "SAYA SUDAH MEMBAYAR",
+                "inv_btn_home": "KEMBALI",
+
+                // ORDER STATUS TRANSLATIONS
+                "os_title": "STATUS PESANAN",
+                "os_status_lbl": "STATUS SAAT INI:",
+                "os_status_val": "PEMBAYARAN BERHASIL",
+                "os_step1": "Pesanan Dibuat",
+                "os_step2": "Pembayaran Dikonfirmasi",
+                "os_step3": "Pesanan Diproses",
+                "os_step3_desc": "Menunggu penjual memproses pesanan Anda.",
+                "os_step4": "Sedang Dikirim",
+                "os_step5": "Pesanan Selesai",
+                "os_order_id": "ID PESANAN",
+                "os_total": "TOTAL PEMBAYARAN",
+                "os_courier": "KURIR",
+                "os_resi": "NO. RESI",
+                "os_btn_home": "KEMBALI BELANJA",
+                "os_btn_invoice": "UNDUH INVOICE",
+
+                // MODAL TRANSLATIONS
+                "modal_title_text": "Product Details",
+                "modal_prod": "Products",
+                "modal_details": "Product Details",
+                "modal_desc_label": "Description",
+                "desc_prefix": "Nama produk : ",
+                "desc_suffix": "Selamat datang di toko UMBASS Store, UMBASS merupakan brand berasal dari Indonesia.",
+                "modal_color_label": "Color",
+                "modal_oos": "Tambah ke Keranjang", 
+                "modal_spec_title": "Spesifikasi Produk",
+                
+                // SPESIFIKASI TRANSLATIONS
+                "spec_cat": "Kategori",
+                "spec_stock": "Stok",
+                "spec_brand": "Merek",
+                "spec_closure": "Penutup Tas",
+                "spec_texture": "Tekstur Kulit",
+                "spec_pattern": "Motif",
+                "spec_origin": "Asal Produk",
+                "spec_occ": "Acara",
+                "spec_set": "Set Tas",
+                "spec_custom": "Produk Custom",
+                "spec_mat": "Bahan",
+                "spec_season": "Musim",
+                "spec_finish": "Tampilan Kulit",
+                "spec_type": "Jenis Kulit",
+                "spec_style": "Model Tas",
+                "spec_size": "Ukuran Tas",
+                "spec_ships": "Dikirim Dari",
+                "spec_mystery": "Mystery Box",
+                "spec_halal": "Sertifikat Halal",
+
+                "spec_cat_luna": "Tote Bag > Hand Bag > Shoulder Bag > Crossbody Bag",
+                "spec_cat_kirana": "Tote Bag > Hand Bag > Shoulder Bag > Crossbody Bag",
+                "spec_set_yes": "Ya",
+                "spec_set_no": "Tidak",
+                "spec_ada": "Ada",
+                "spec_mengkilap": "Mengkilap",
+                "spec_motif_kirana": "Berstektur, Efek Glossy tipis",
+                "spec_motif_luna": "Polos, Kulit Jeruk",
+                "spec_model_kirana": "Tote Bag",
+                "spec_ukuran_kirana": "Tote Bag Berukuran Besar",
+                
+                "spec_val_1": "Women Bags &gt; Tote, Crossbody, Shoulder & Hand Bags",
+                "spec_val_4": "Resleting",
+                "spec_val_5": "Timbul",
+                "spec_val_6": "Plain, kulit jeruk",
+                "spec_val_9": "Indonesia",
+                "spec_val_10": "Kasual",
+                "spec_val_11": "Tidak",
+                "spec_val_13": "Mild Leather",
+                "spec_val_14": "Semua Musim",
+                "spec_val_15": "Grain",
+                "spec_val_17": "Crossbody, Hand, Shoulder Bag",
+                "spec_val_18": "Sedang",
+                "spec_val_19": "Kota Jakarta Selatan",
+                
+                "long_desc_title": "Product Description",
+                "long_desc_1": "UMBASS LUNA BAG Dengan Plus Tali Selempang | Black • Taupe • Burgundy",
+                "long_desc_2": "Umbass Luna Bag hadir dalam tiga pilihan warna yang dirancang untuk melengkapi karakter dan gaya yang berbeda, tanpa menghilangkan identitas utamanya: clean, elegant, dan premium.",
+                "long_desc_3": "Mengusung structured silhouette, dipadukan dengan tekstur kulit sintetis grain serta sentuhan aksesoris warna emas, Luna Bag memberikan tampilan yang refined dan modern tanpa terlihat berlebihan.",
+                "long_desc_4": "Dirancang dengan bentuk yang compact namun tetap nyaman digunakan untuk aktivitas harian. Dapat dibawa menggunakan handle maupun tali selempang yang sudah termasuk di dalam pembelian untuk fleksibilitas penggunaan.",
+                "long_desc_5": "Pilih warna yang paling sesuai dengan gayamu:",
+                "long_desc_6": "<strong class=\"text-foreground uppercase\">Black</strong> — klasik, clean, dan selalu terlihat elegan",
+                "long_desc_7": "<strong class=\"text-foreground uppercase\">Taupe</strong> — soft, timeless, dan mudah dipadukan untuk berbagai tampilan",
+                "long_desc_8": "<strong class=\"text-foreground uppercase\">Burgundy</strong> — rich, berkarakter, dan memberi sentuhan lebih statement namun tetap refined",
+                "long_desc_9": "Kenapa wajib pilih Luna Bag?",
+                "long_desc_10": "Sudah termasuk tali selempang",
+                "long_desc_11": "Bisa digunakan sebagai hand bag / shoulder bag / crossbody bag",
+                "long_desc_12": "Tersedia dalam 3 pilihan warna premium yang mudah dipadukan dengan berbagai outfit",
+                "long_desc_13": "Material kulit sintetis dengan tampilan dan tekstur premium",
+                "long_desc_14": "Detail aksesoris warna emas yang memperkuat kesan elegan",
+                "long_desc_15": "Desain minimalis dan versatile untuk berbagai kesempatan",
+                "long_desc_16": "Spesifikasi Produk",
+                "ld_li_1": "Brand : UMBASS",
+                "ld_li_2": "Model : Luna Bag",
+                "ld_li_3": "Berat : &plusmn;730 g",
+                "ld_li_4": "Dimensi : 16 cm x 27 cm x 9 cm",
+                "ld_li_5": "Varian Warna : Black / Taupe / Burgundy",
+                "ld_li_6": "Material : Mild Leather",
+                "ld_li_7": "Negara Produksi : Indonesia",
+                "long_desc_20": "Disclaimer: Kami berupaya menampilkan visual produk seakurat mungkin. Namun, terdapat kemungkinan perbedaan warna dalam batas toleransi normal yang dipengaruhi oleh pencahayaan, proses editing, dan tampilan layar perangkat.",
+                "login_title": "Hi There!",
+                "login_req": "Please Enter Your Email Or Phone Number <span class=\"text-red-600 text-xl\">*</span>",
+                "login_placeholder": "Enter your email or phone number",
+                "login_desc": "phone number should be entered in the format <span class=\"text-white bg-red-600 px-2 py-0.5 ml-1 border-2 border-red-800\">8xxx</span>.",
+                "login_btn": "CONTINUE",
+                "tote_bag": "Tote Bag",
+                "hand_bag": "Hand Bag",
+                "cross_bag": "Crossbody Bag",
+                "shoulder_bag": "Shoulder Bag",
+                "k_desc_title": "KIRANA TOTE BAG – UMBASS",
+                "k_desc_p1": "Tampil elegan dan fungsional dengan KIRANA TOTE BAG dari UMBASS. Tas ini dirancang untuk menunjang aktivitas harian dengan desain modern dan praktis. Dilengkapi sling bag adjustable yang dapat dilepas dan dipasang dengan mudah, sehingga bisa digunakan sebagai tote bag maupun sling bag sesuai kebutuhan dan gaya kamu.",
+                "k_desc_p2": "Menggunakan bahan Miniso berkualitas yang kuat, tahan lama, dan mudah dibersihkan. Warna maroon, black, cream memberikan kesan mewah, elegan, dan cocok dipadukan dengan berbagai outfit, baik kasual maupun semi-formal.",
+                "k_desc_dt_title": "Detail Produk:",
+                "k_desc_dt_1": "Brand: UMBASS",
+                "k_desc_dt_2": "Nama Produk: KIRANA TOTE BAG",
+                "k_desc_dt_3": "Jenis: Tote Bag + Sling Bag Adjustable (lepas pasang)",
+                "k_desc_dt_4": "Warna: Maroon, Cream, Black",
+                "k_desc_dt_5": "Bahan: Miniso Leather",
+                "k_desc_dim_title": "Dimensi:",
+                "k_desc_dim_1": "Panjang: 29 cm",
+                "k_desc_dim_2": "Lebar: 13 cm",
+                "k_desc_dim_3": "Tinggi: 32 cm",
+                "k_desc_dim_4": "Berat Produk : 600 Gram",
+                "k_desc_f1": "Desain stylish, ringan, dan nyaman digunakan",
+                "k_desc_f2": "Pilihan tepat untuk kamu yang menginginkan tas multifungsi, elegan, dan praktis untuk berbagai aktivitas.",
+                "l_desc_cocok": "Cocok digunakan untuk:",
+                "l_desc_c1": "Daily activity",
+                "l_desc_c2": "Casual outing",
+                "l_desc_c3": "Brunch & coffee date",
+                "l_desc_c4": "Office casual",
+                "l_desc_c5": "Traveling ringan",
+                "ld_li_4_1": "Tinggi : 16 cm",
+                "ld_li_4_2": "Panjang : 27 cm",
+                "ld_li_4_3": "Lebar : 9 cm",
+                "ld_li_8": "Penutup : Double Resleting",
+                "ld_li_9": "Ukuran : Sedang",
+                "ld_li_10": "Tambahan : Tali selempang",
+                "ld_li_11": "Negara Produksi : Indonesia",
+                "l_desc_footer": "Karena gaya yang elegan tidak selalu harus berlebihan."
+            },
+            en: {
+                "search_placeholder": "Search product name...",
+                "signin_reg": "Sign In/Register",
+                "help_btn": "Help",
+                "concept_1_title": "Modern Elegance",
+                "concept_1_desc": "Clean silhouettes and measured details create an elegant look for the modern woman.",
+                "concept_2_title": "Everyday Function",
+                "concept_2_desc": "Every compartment, size, and shape is designed to support daily activities more practically.",
+                "concept_3_title": "Lasting Quality",
+                "concept_3_desc": "Selected materials and precise construction deliver reliable quality in the long run.",
+                "katalog_title": "Showcase",
+                "katalog_desc": "Each collection is crafted to complement a modern lifestyle through simple, functional, and classy designs.",
+                "katalog_header_kirana": "Kirana Tote Bag",
+                "katalog_header_luna": "Luna Bag",
+                "p_kirana_cream": "Cream Tote Bag",
+                "p_kirana_red": "Red Tote Bag",
+                "p_kirana_black": "Black Tote Bag",
+                "p_luna_taupe": "Taupe Bag",
+                "p_luna_black": "Black Bag",
+                "p_luna_burgundy": "Burgundy Bag",
+                "follow_us": "Follow us on",
+                "category_title": "Category",
+                "contact_info": "Contact Info",
+                "copyright": "&copy; 2026 UMBASS INDONESIA.",
+                
+                // CART TRANSLATIONS
+                "cart_back": "Back",
+                "cart_title": "Shopping Cart",
+                "cart_home": "Home",
+                "cart_cart": "Carts",
+                "cart_items_count": "Items",
+                "cart_img": "Image",
+                "cart_prod": "Product Name",
+                "cart_product": "Product",
+                "cart_uprice": "Price",
+                "cart_price": "Price",
+                "cart_qty": "Qty",
+                "cart_tprice": "Subtotal",
+                "cart_action": "Action",
+                "cart_nodata": "Your cart is empty.",
+                "cart_summary": "Order Summary",
+                "cart_promo_code": "Promo Code",
+                "cart_promo_placeholder": "Enter promo code",
+                "cart_apply": "Apply",
+                "cart_subtotal": "Product Subtotal",
+                "cart_shipping": "Shipping Cost",
+                "shipping_dest": "Shipping Destination",
+                "select_prov": "Select Destination Province...",
+                "cart_free": "-",
+                "cart_est_total": "Estimated Total:",
+                "cart_tax_note": "Includes duties and taxes",
+                "shipping_desc": "Shipping options will be updated during checkout.",
+                "continue_btn": "Continue Shopping",
+                "cart_checkout": "Proceed to Checkout",
+                "cart_free_shipping": "Free standard shipping for all orders",
+                "cart_free_returns": "Hassle-free returns within 30 days",
+
+                // CHECKOUT TRANSLATIONS
+                "chk_title_secure": "SECURE CHECKOUT",
+                "chk_acc_order": "ORDER DETAILS",
+                "chk_tbl_gift": "GIFTWRAP",
+                "chk_acc_addr": "ADDRESS AND SHIPPING",
+                "chk_req_fields": "* This section is required.",
+                "chk_fname": "First Name *",
+                "chk_lname": "Last Name *",
+                "chk_loc": "Location: Indonesia (ID)",
+                "chk_addr": "Full Address *",
+                "chk_zip": "Zip Code *",
+                "chk_prov": "Province *",
+                "chk_city": "City *",
+                "chk_dist": "District *",
+                "chk_phone": "Phone Number *",
+                "chk_email": "Email Address *",
+                "chk_ship_opts": "SHIPPING OPTIONS",
+                "chk_acc_gift": "USE CREDITS / GIFT CARDS",
+                "chk_use_gift": "USE UMBASS GIFT CARD",
+                "chk_gift_code": "Enter code",
+                "chk_gift_pin": "Enter Pin",
+                "chk_btn_add": "ADD",
+                "chk_acc_pay": "PAYMENT METHOD",
+                "chk_pay_ewallet": "E-Wallet / QRIS",
+                "chk_sum_title": "SUMMARY",
+                "chk_sum_val": "Value of Products",
+                "chk_sum_ship": "Shipping & Handling",
+                "chk_not_calc": "Not yet calculated",
+                "chk_sum_grand": "Grand Total",
+                "chk_sum_due": "Amount Due",
+                "chk_btn_place": "PLACE ORDER",
+                "chk_btn_back": "BACK TO CART",
+
+                // MODAL ALAMAT TRANSLATIONS
+                "chk_new_addr_title": "SHIPPING ADDRESS",
+                "create_new_addr": "CREATE NEW ADDRESS",
+                "chk_contact": "CONTACT INFORMATION",
+                "chk_save_address": "SAVE IT IN ADDRESS BOOK",
+                "chk_use_default": "USE AS MY DEFAULT SHIPPING ADDRESS",
+                "chk_use_this_addr": "USE THIS ADDRESS",
+                "chk_select_from_book": "SELECT FROM ADDRESS BOOK",
+                "input_required": "THIS FIELD IS REQUIRED.",
+
+                // INVOICE TRANSLATIONS
+                "inv_title": "Awaiting Payment",
+                "inv_wait": "Please complete your payment before ",
+                "inv_order_id": "ORDER ID",
+                "inv_total": "TOTAL AMOUNT DUE",
+                "inv_method": "PAYMENT METHOD",
+                "inv_step_1": "Open your E-Wallet or Mobile Banking App.",
+                "inv_step_2": "Select Scan QR / Pay.",
+                "inv_step_3": "Point your camera to the QR Code on the side.",
+                "inv_step_4": "Verify the payment details (UMBASS).",
+                "inv_step_5": "Enter your PIN to confirm.",
+                "inv_scan": "SCAN QR CODE TO PAY",
+                "inv_btn_confirm": "I HAVE PAID",
+                "inv_btn_home": "BACK",
+
+                // ORDER STATUS TRANSLATIONS
+                "os_title": "ORDER STATUS",
+                "os_status_lbl": "CURRENT STATUS:",
+                "os_status_val": "PAYMENT SUCCESSFUL",
+                "os_step1": "Order Placed",
+                "os_step2": "Payment Confirmed",
+                "os_step3": "Order Processing",
+                "os_step3_desc": "Waiting for the seller to process your order.",
+                "os_step4": "Shipped",
+                "os_step5": "Delivered",
+                "os_order_id": "ORDER ID",
+                "os_total": "TOTAL PAYMENT",
+                "os_courier": "COURIER",
+                "os_resi": "TRACKING NO",
+                "os_btn_home": "CONTINUE SHOPPING",
+                "os_btn_invoice": "DOWNLOAD INVOICE",
+
+                // MODAL TRANSLATIONS
+                "modal_title_text": "Product Details",
+                "modal_prod": "Products",
+                "modal_details": "Product Details",
+                "modal_desc_label": "Description",
+                "desc_suffix": " Dimention : 35x15x27 Material :Togo Leather Detail Hardware : GHW=Gold Hardware PHW=Palladium/Silver Hardware Comes : -Hardbox + Ribbon -Dustbag -Thankyou Card. Welcome to UMBASS Store! UMBASS is an Indonesian brand. Based on 30 years of experience in bags...",
+                "modal_color_label": "Color",
+                "modal_oos": "Add to Cart", 
+                "modal_spec_title": "Product Specification",
+                
+                // SPESIFIKASI TRANSLATIONS
+                "spec_cat": "Category",
+                "spec_stock": "Stock",
+                "spec_brand": "Brand",
+                "spec_closure": "Bag Closure",
+                "spec_texture": "Leather Texture",
+                "spec_pattern": "Pattern",
+                "spec_wtype": "Warranty Type",
+                "spec_wdur": "Warranty Duration",
+                "spec_origin": "Product Origin",
+                "spec_occ": "Occasion",
+                "spec_set": "Bag Set",
+                "spec_custom": "Custom Product",
+                "spec_mat": "Material",
+                "spec_season": "Season",
+                "spec_finish": "Leather Finish",
+                "spec_type": "Leather Type",
+                "spec_style": "Bag Style",
+                "spec_size": "Bag Size",
+                "spec_ships": "Ships From",
+                "spec_mystery": "Mystery Box",
+                "spec_halal": "Halal Certificate",
+
+                "spec_cat_luna": "Tote Bag > Hand Bag > Shoulder Bag > Crossbody Bag",
+                "spec_cat_kirana": "Tote Bag > Hand Bag > Shoulder Bag > Crossbody Bag",
+                "spec_set_yes": "Yes",
+                "spec_set_no": "No",
+                "spec_ada": "Available",
+                "spec_mengkilap": "Glossy",
+                "spec_motif_kirana": "textured, light glossy effect",
+                "spec_motif_luna": "Plain, Orange Peel",
+                "spec_model_kirana": "tote bag",
+                "spec_ukuran_kirana": "large size tote bag",
+
+                "spec_val_1": "Women Bags &gt; Tote, Crossbody, Shoulder & Hand Bags",
+                "spec_val_4": "Zipper",
+                "spec_val_5": "Embossed",
+                "spec_val_6": "Plain, orange peel",
+                "spec_val_7": "No Warranty",
+                "spec_val_9": "Indonesia",
+                "spec_val_10": "Casual",
+                "spec_val_11": "No",
+                "spec_val_13": "Mild Leather",
+                "spec_val_14": "All Seasons",
+                "spec_val_15": "Grain",
+                "spec_val_17": "Crossbody / Shoulder Bag",
+                "spec_val_18": "Medium",
+                "spec_val_19": "SOUTH JAKARTA",
+                
+                "long_desc_title": "Product Description",
+                "long_desc_1": "UMBASS LUNA BAG With Sling Strap | Black • Taupe • Burgundy",
+                "long_desc_2": "Umbass Luna Bag comes in three color options designed to complement different characters and styles, without losing its core identity: clean, elegant, and premium.",
+                "long_desc_3": "Featuring a structured silhouette, combined with grain synthetic leather texture and gold hardware touches, Luna Bag provides a refined and modern look without being overwhelming.",
+                "long_desc_4": "Designed with a compact shape yet comfortable for daily activities. Can be carried using the handle or the included sling strap for usage flexibility.",
+                "long_desc_5": "Choose the color that best suits your style:",
+                "long_desc_6": "<strong class=\"text-foreground uppercase\">Black</strong> — classic, clean, and always looks elegant",
+                "long_desc_7": "<strong class=\"text-foreground uppercase\">Taupe</strong> — soft, timeless, and easy to pair for various looks",
+                "long_desc_8": "<strong class=\"text-foreground uppercase\">Burgundy</strong> — rich, full of character, and gives a more statement yet refined touch",
+                "long_desc_9": "Why you must choose Luna Bag?",
+                "long_desc_10": "Sling strap included",
+                "long_desc_11": "Can be used as a handbag / shoulder bag / crossbody bag",
+                "long_desc_12": "Available in 3 premium color options easy to match with various outfits",
+                "long_desc_13": "Synthetic leather material with premium look and texture",
+                "long_desc_14": "Gold hardware details that strengthen the elegant impression",
+                "long_desc_15": "Minimalist and versatile design for various occasions",
+                "long_desc_16": "Product Specifications",
+                "ld_li_1": "Brand : UMBASS",
+                "ld_li_2": "Model : Luna Bag",
+                "ld_li_3": "Weight : &plusmn;730 g",
+                "ld_li_4": "Dimension : 16 cm x 27 cm x 9 cm",
+                "ld_li_5": "Color Variants : Black / Taupe / Burgundy",
+                "ld_li_6": "Material : Mild Leather",
+                "ld_li_7": "Country of Origin : Indonesia",
+                "long_desc_20": "Disclaimer: We strive to display product visuals as accurately as possible. However, there may be slight color differences within normal tolerance limits affected by lighting, editing processes, and device screen displays.",
+                "login_title": "Hi There!",
+                "login_req": "Please Enter Your Email Or Phone Number <span class=\"text-red-600 text-xl\">*</span>",
+                "login_placeholder": "Enter your email or phone number",
+                "login_desc": "phone number should be entered in the format <span class=\"text-white bg-red-600 px-2 py-0.5 ml-1 border-2 border-red-800\">8xxx</span>.",
+                "login_btn": "CONTINUE",
+                "tote_bag": "Tote Bag",
+                "hand_bag": "Hand Bag",
+                "cross_bag": "Crossbody Bag",
+                "shoulder_bag": "Shoulder Bag",
+                "k_desc_title": "KIRANA TOTE BAG – UMBASS",
+                "k_desc_p1": "Look elegant and functional with the KIRANA TOTE BAG from UMBASS. This bag is designed to support daily activities with a modern and practical design. Equipped with a detachable and adjustable sling bag, allowing it to be used as a tote bag or sling bag according to your needs and style.",
+                "k_desc_p2": "Uses strong, durable, and easy-to-clean high-quality Miniso (synthetic leather) material. The maroon, black, and cream colors give a luxurious, elegant impression, perfect for pairing with various outfits, both casual and semi-formal.",
+                "k_desc_dt_title": "Product Details:",
+                "k_desc_dt_1": "Brand: UMBASS",
+                "k_desc_dt_2": "Product Name: KIRANA TOTE BAG",
+                "k_desc_dt_3": "Type: Tote Bag + Adjustable Sling Bag (detachable)",
+                "k_desc_dt_4": "Color: Maroon, Cream, Black",
+                "k_desc_dt_5": "Material: Miniso (synthetic leather)",
+                "k_desc_dim_title": "Dimensions:",
+                "k_desc_dim_1": "Length: 29 cm",
+                "k_desc_dim_2": "Width: 13 cm",
+                "k_desc_dim_3": "Height: 32 cm",
+                "k_desc_dim_4": "Product Weight : 600 Grams",
+                "k_desc_f1": "Stylish design, lightweight, and comfortable to use",
+                "k_desc_f2": "The right choice for those who want a multifunctional, elegant, and practical bag for various activities.",
+                "l_desc_cocok": "Suitable for:",
+                "l_desc_c1": "Daily activity",
+                "l_desc_c2": "Casual outing",
+                "l_desc_c3": "Brunch & coffee date",
+                "l_desc_c4": "Office casual",
+                "l_desc_c5": "Light traveling",
+                "ld_li_4_1": "Height : 16 cm",
+                "ld_li_4_2": "Length : 27 cm",
+                "ld_li_4_3": "Width : 9 cm",
+                "ld_li_8": "Closure : Double Zipper",
+                "ld_li_9": "Size : Medium",
+                "ld_li_10": "Additional : Sling strap",
+                "ld_li_11": "Country of Origin : Indonesia",
+                "l_desc_footer": "Because an elegant style doesn't always have to be excessive."
+            }
+        };
+
+        let currentLang = 'id';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    if (el.tagName === 'INPUT') {
+                        el.placeholder = translations[lang][key];
+                    } else if (el.tagName === 'OPTION') {
+                        el.innerText = translations[lang][key];
+                    } else {
+                        el.innerHTML = translations[lang][key];
+                    }
+                }
+            });
+            
+            document.getElementById('current-lang-text').innerText = lang === 'id' ? 'ID' : 'EN';
+            document.getElementById('lang-dropdown').classList.add('hidden');
+            
+            // Re-render keranjang & checkout jika terbuka agar teks ikut ganti
+            updateCartUI();
+            updateCheckoutUI();
+            
+            // Re-fetch location options with new language strings if form is open
+            if(!document.getElementById('new-address-modal').classList.contains('hidden')) {
+                 initLocationDropdowns();
+            }
+        }
+
+        function toggleLangMenu() {
+            document.getElementById('lang-dropdown').classList.toggle('hidden');
+        }
+
+        // === FUNGSI NOTIFIKASI PINTAR ===
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 bg-foreground text-background px-6 py-4 border-2 border-transparent font-satoshi font-bold text-[14px] uppercase tracking-widest z-[200] shadow-[4px_4px_0_0_#ccc] opacity-0 transition-all duration-300 pointer-events-none transform translate-y-4";
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateY(0)';
+            }, 10);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(4px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // === MOCK DATABASE & AUTHENTICATION LOGIC ===
+        function checkLoginState() {
+            const currentUser = localStorage.getItem('umbass_current_user');
+            const accMenu = document.getElementById('account-menu-content');
+            
+            if (currentUser) {
+                accMenu.innerHTML = `
+                    <div class="px-5 py-3 text-[13px] text-mutedDark border-b-2 border-foreground">
+                        Halo, <br><span class="font-bold text-foreground truncate block max-w-full text-base">${currentUser}</span>
+                    </div>
+                    <button class="text-left w-full px-5 py-3 hover:bg-black hover:text-white transition-colors border-b-2 border-foreground" data-i18n="help_btn">Help</button>
+                    <button onclick="processLogout()" class="text-left w-full px-5 py-3 hover:bg-black hover:text-white transition-colors text-red-600 font-bold">Logout</button>
+                `;
+            } else {
+                accMenu.innerHTML = `
+                    <button onclick="openLogin()" data-i18n="signin_reg" class="text-left w-full px-5 py-3 border-b-2 border-foreground hover:bg-black hover:text-white transition-colors">Sign In/Register</button>
+                    <button class="text-left w-full px-5 py-3 hover:bg-black hover:text-white transition-colors" data-i18n="help_btn">Help</button>
+                `;
+            }
+            if(currentLang) setLanguage(currentLang);
+        }
+
+        function processLogin() {
+            const inputVal = document.getElementById('login-input').value.trim();
+            if (!inputVal) {
+                showToast(currentLang === 'id' ? "Mohon masukkan Email atau Nomor Telepon." : "Please enter an Email or Phone Number.");
+                return;
+            }
+            if (inputVal.length < 4) {
+                showToast(currentLang === 'id' ? "Format tidak valid." : "Invalid format.");
+                return;
+            }
+
+            let users = JSON.parse(localStorage.getItem('umbass_users')) || [];
+            if (!users.includes(inputVal)) {
+                users.push(inputVal); 
+                localStorage.setItem('umbass_users', JSON.stringify(users));
+                showToast(currentLang === 'id' ? "Registrasi berhasil! Anda telah masuk." : "Registration successful! You are logged in.");
+            } else {
+                showToast(currentLang === 'id' ? "Login berhasil! Selamat datang kembali." : "Login successful! Welcome back.");
+            }
+
+            localStorage.setItem('umbass_current_user', inputVal);
+            closeLogin();
+            checkLoginState();
+        }
+
+        function processLogout() {
+            localStorage.removeItem('umbass_current_user');
+            showToast(currentLang === 'id' ? "Anda telah keluar dari akun." : "You have logged out.");
+            checkLoginState();
+            toggleAccountMenu();
+        }
+
+        function toggleAccountMenu() {
+            document.getElementById('account-dropdown').classList.toggle('hidden');
+        }
+
+        function openLogin() {
+            document.getElementById('account-dropdown').classList.add('hidden');
+            const modal = document.getElementById('login-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            setTimeout(() => document.getElementById('login-input').focus(), 100);
+        }
+
+        function closeLogin() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close Dropdowns on outside click
+        window.addEventListener('click', function(e) {
+            const dropdowns = ['lang-dropdown', 'account-dropdown', 'search-dropdown'];
+            dropdowns.forEach(id => {
+                const drop = document.getElementById(id);
+                if (drop && !drop.classList.contains('hidden')) {
+                    const btn = drop.previousElementSibling;
+                    if (!drop.contains(e.target) && !btn.contains(e.target)) {
+                        drop.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // === LOGIKA GAMBAR THUMBNAIL PRODUK ===
+        function changeMainImage(element) {
+            const newSrc = element.querySelector('img').src;
+            document.getElementById('modal-img-main').src = newSrc;
+            
+            const thumbs = element.parentElement.children;
+            for(let t of thumbs) {
+                t.classList.remove('border-foreground');
+                t.classList.add('border-transparent');
+            }
+            element.classList.remove('border-transparent');
+            element.classList.add('border-foreground');
+        }
+
+        // === LOGIKA DETAIL MODAL PRODUK ===
+        let currentQty = 1;
+        let selectedColor = "";
+        let currentProduct = null; 
+
+        // Simulasi Database Stok (Nantinya diganti fetch ke Google Sheets/Excel via Backend)
+        const inventoryDatabase = {
+            "Cream": 12,
+            "Red": 91,
+            "Black": 19,
+            "Taupe": 8,
+            "Burgundy": 3
+        };
+        
+        function parsePrice(priceStr) {
+            return parseInt(priceStr.replace(/[^0-9]/g, ''), 10);
+        }
+
+        function formatPrice(priceNum) {
+            return 'Rp ' + priceNum.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function increaseQty() {
+            if (currentQty < 10) {
+                currentQty++;
+                document.getElementById('modal-qty').innerText = currentQty;
+            }
+        }
+
+        function decreaseQty() {
+            if (currentQty > 1) {
+                currentQty--;
+                document.getElementById('modal-qty').innerText = currentQty;
+            }
+        }
+
+        function selectColor(btn, colorName) {
+            selectedColor = colorName;
+            const colorContainer = document.getElementById('modal-color-container');
+            const buttons = colorContainer.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.className = "border-2 border-foreground/30 px-5 py-2 text-sm font-satoshi font-bold uppercase tracking-widest hover:bg-black hover:text-white hover:border-black transition-all bg-white";
+            });
+            btn.className = "border-2 border-black px-5 py-2 text-sm font-satoshi font-bold uppercase tracking-widest bg-black text-white shadow-[4px_4px_0_0_#ccc] transition-all transform -translate-y-1";
+
+            // Update Stock Number display based on selected color
+            const stockDisplays = document.querySelectorAll('.dynamic-stock-display');
+            stockDisplays.forEach(display => {
+                 display.innerText = inventoryDatabase[colorName] || "N/A";
+            });
+        }
+
+        function openProduct(title, price, oldPrice, imgSrc, thumb1, thumb2, thumb3, thumb4) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc-title').innerText = title;
+            document.getElementById('modal-price').innerText = price;
+            document.getElementById('modal-price-coret').innerText = oldPrice;
+            
+            document.getElementById('modal-img-main').src = imgSrc;
+            document.getElementById('modal-thumb-1').src = thumb1 || imgSrc;
+            document.getElementById('modal-thumb-2').src = thumb2 || imgSrc;
+            document.getElementById('modal-thumb-3').src = thumb3 || imgSrc;
+            document.getElementById('modal-thumb-4').src = thumb4 || imgSrc;
+
+            const colorContainer = document.getElementById('modal-color-container');
+            colorContainer.innerHTML = ''; 
+            
+            let colors = [];
+            if (title.toLowerCase().includes('kirana')) {
+                colors = ['Cream', 'Red', 'Black'];
+            } else if (title.toLowerCase().includes('luna')) {
+                colors = ['Taupe', 'Black', 'Burgundy'];
+            } else {
+                colors = ['Black'];
+            }
+
+            let activeColorIndex = 0;
+            colors.forEach((c, index) => {
+                if (title.toLowerCase().includes(c.toLowerCase())) {
+                    activeColorIndex = index;
+                }
+            });
+
+            colors.forEach((c, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = c;
+                btn.onclick = function() { selectColor(this, c); };
+                if (index === activeColorIndex) {
+                    btn.className = "border-2 border-black px-5 py-2 text-sm font-satoshi font-bold uppercase tracking-widest bg-black text-white shadow-[4px_4px_0_0_#ccc] transition-all transform -translate-y-1";
+                    selectedColor = c; 
+                    
+                    // Set initial stock display
+                    const stockDisplays = document.querySelectorAll('.dynamic-stock-display');
+                    stockDisplays.forEach(display => {
+                         display.innerText = inventoryDatabase[c] || "N/A";
+                    });
+                } else {
+                    btn.className = "border-2 border-foreground/30 px-5 py-2 text-sm font-satoshi font-bold uppercase tracking-widest hover:bg-black hover:text-white hover:border-black transition-all bg-white";
+                }
+                colorContainer.appendChild(btn);
+            });
+
+            currentQty = 1;
+            document.getElementById('modal-qty').innerText = currentQty;
+
+            currentProduct = {
+                title: title,
+                price: price,
+                imgSrc: imgSrc
+            };
+
+            // Toggle Tampilan Spesifikasi Berdasarkan Nama Produk
+            const specKirana = document.getElementById('spec-kirana');
+            const specLuna = document.getElementById('spec-luna');
+            const descKirana = document.getElementById('desc-kirana');
+            const descLuna = document.getElementById('desc-luna');
+            
+            if (title.toLowerCase().includes('kirana')) {
+                specKirana.classList.remove('hidden');
+                specLuna.classList.add('hidden');
+                descKirana.classList.remove('hidden');
+                descLuna.classList.add('hidden');
+            } else {
+                specLuna.classList.remove('hidden');
+                specKirana.classList.add('hidden');
+                descLuna.classList.remove('hidden');
+                descKirana.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            modal.scrollTo(0, 0);
+        }
+
+        function closeProduct() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // === IMPLEMENTASI SMART CART LOGIC ===
+        let cartData = [];
+        let provinceCost = 15000;
+        let courierOffset = 0;
+        let cartSubtotal = 0;
+        let finalCheckoutTotal = 0;
+        
+        // Data pesanan sementara untuk dikirim ke status modal
+        let currentOrderId = '';
+        let currentOrderTotal = '';
+        let currentCourierName = '';
+        let timerInterval = null;
+
+        // PROMO DATABASE
+        const promoDatabase = {
+            "UMBASS10": { type: "percent", value: 10, target: "all", desc: "Diskon 10% Semua Produk" },
+        };
+
+        let appliedPromoCode = "";
+        let appliedPromoData = null;
+
+        function applyPromo() {
+            const inputEl = document.getElementById('promo-input');
+            const input = inputEl.value.toUpperCase().trim();
+            const msgEl = document.getElementById('promo-message');
+
+            if (!input) return;
+
+            if (promoDatabase[input]) {
+                const promo = promoDatabase[input];
+                
+                // Validasi apakah promo berlaku untuk isi keranjang
+                let isValid = false;
+                if (promo.target === "all") {
+                    isValid = cartData.length > 0;
+                } else {
+                    isValid = cartData.some(item => item.title.toLowerCase().includes(promo.target));
+                }
+
+                if (isValid) {
+                    appliedPromoCode = input;
+                    appliedPromoData = promo;
+                    msgEl.innerHTML = `Promo Diterapkan: ${promo.desc}`;
+                    msgEl.className = "text-[12px] font-satoshi mt-3 text-white bg-green-600 px-3 py-2 font-bold block uppercase tracking-wider border-2 border-green-800 shadow-[2px_2px_0_0_#111]";
+                    inputEl.value = input;
+                    showToast(currentLang === 'id' ? "Kode promo berhasil digunakan!" : "Promo code applied successfully!");
+                } else {
+                    appliedPromoCode = "";
+                    appliedPromoData = null;
+                    msgEl.innerHTML = `Kode promo tidak berlaku untuk produk di keranjang.`;
+                    msgEl.className = "text-[12px] font-satoshi mt-3 text-white bg-red-600 px-3 py-2 font-bold block uppercase tracking-wider border-2 border-red-800 shadow-[2px_2px_0_0_#111]";
+                }
+            } else {
+                appliedPromoCode = "";
+                appliedPromoData = null;
+                msgEl.innerHTML = "Kode promo tidak valid atau kadaluarsa.";
+                msgEl.className = "text-[12px] font-satoshi mt-3 text-white bg-red-600 px-3 py-2 font-bold block uppercase tracking-wider border-2 border-red-800 shadow-[2px_2px_0_0_#111]";
+            }
+            
+            updateCartUI(); 
+            if(!document.getElementById('checkout-modal').classList.contains('hidden')) {
+                updateCheckoutUI();
+            }
+        }
+
+function addToCart() {
+            if (!currentProduct) return;
+            
+            // 1. Setup Gramasi & Dimensi (P x L x T) sesuai data Umbass
+            let itemWeight = 600; // Gramasi Kirana Tote Bag
+            let dimP = 29, dimL = 13, dimT = 32; // Dimensi Kirana (cm)
+
+            if (currentProduct.title.toLowerCase().includes('luna')) {
+                itemWeight = 730; // Gramasi Luna Bag
+                dimP = 27; dimL = 9; dimT = 16; // Dimensi Luna (cm)
+            }
+            
+            const existingItemIndex = cartData.findIndex(item => item.title === currentProduct.title && item.color === selectedColor);
+            
+            if (existingItemIndex > -1) {
+                cartData[existingItemIndex].qty += currentQty;
+            } else {
+                const baseName = currentProduct.title.replace(/Cream|Red|Black|Taupe|Burgundy/g, "").trim();
+                const productName = `${selectedColor} ${baseName}`; 
+                
+                cartData.push({
+                    title: productName,
+                    color: selectedColor,
+                    priceRaw: parsePrice(currentProduct.price),
+                    priceStr: currentProduct.price,
+                    qty: currentQty,
+                    weightPerItem: itemWeight, 
+                    panjang: dimP,   // Menyimpan Data Panjang
+                    lebar: dimL,     // Menyimpan Data Lebar
+                    tinggi: dimT,    // Menyimpan Data Tinggi
+                    imgSrc: document.getElementById('modal-img-main').src 
+                });
+            }
+            
+            updateCartUI();
+            closeProduct();
+            
+            showToast(currentLang === 'id' ? "Produk ditambahkan ke keranjang!" : "Product added to cart!");
+            setTimeout(() => { openCart(); }, 300);
+        }
+
+        function removeFromCart(index) {
+            cartData.splice(index, 1);
+            updateCartUI();
+        }
+
+        function changeCartQty(index, newQty) {
+            cartData[index].qty = parseInt(newQty);
+            updateCartUI();
+        }
+
+        // === Cart UI Engine ===
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const emptyState = document.getElementById('cart-empty-state');
+            const badge = document.getElementById('cart-badge-count');
+            const subtotalEl = document.getElementById('cart-subtotal-price');
+            const totalEl = document.getElementById('cart-total-price');
+            const headerCount = document.getElementById('cart-count-header');
+            
+            container.innerHTML = '';
+            let totalItems = 0;
+            let subtotal = 0;
+
+            if (cartData.length === 0) {
+                emptyState.classList.remove('hidden');
+                subtotalEl.innerText = "Rp 0";
+                totalEl.innerText = "Rp 0";
+                badge.innerText = "0";
+                headerCount.innerText = "0";
+                
+                // Hide promo section if cart is empty
+                document.getElementById('cart-discount-row').classList.add('hidden');
+                
+                const btnPlace = document.getElementById('btn-to-checkout');
+                btnPlace.classList.add('bg-[#838282]', 'cursor-not-allowed', 'border-transparent');
+                btnPlace.classList.remove('bg-black', 'border-black');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                const btnPlace = document.getElementById('btn-to-checkout');
+                btnPlace.classList.remove('bg-[#838282]', 'cursor-not-allowed', 'border-transparent');
+                btnPlace.classList.add('bg-black', 'border-black');
+
+                cartData.forEach((item, index) => {
+                    totalItems += item.qty;
+                    const itemTotalRaw = item.priceRaw * item.qty;
+                    subtotal += itemTotalRaw;
+
+                    const row = document.createElement('div');
+                    row.className = "grid grid-cols-12 gap-4 py-6 border-b-2 border-foreground items-start font-satoshi";
+                    
+                    let optionsHTML = '';
+                    for(let i=1; i<=10; i++) {
+                        optionsHTML += `<option value="${i}" ${i === item.qty ? 'selected' : ''}>${i}</option>`;
+                    }
+
+                    row.innerHTML = `
+                        <div class="col-span-12 md:col-span-5 flex gap-5 relative">
+                            <div class="w-24 h-24 bg-white border-2 border-foreground shrink-0 overflow-hidden shadow-[4px_4px_0_0_#111]">
+                                <img src="${item.imgSrc}" class="w-full h-full object-cover mix-blend-multiply">
+                            </div>
+                            <div class="flex flex-col gap-1 w-full pr-6 md:pr-0">
+                                <span class="text-[10px] border border-dark/20 px-1 py-0.5 inline-block w-max text-mutedDark font-bold tracking-wider">BACK IN STOCK</span>
+                                <span class="font-bold text-[15px] text-foreground mt-1 leading-tight uppercase tracking-wider">${item.title}</span>
+                                <span class="text-[10px] text-mutedDark uppercase tracking-wider">UMBASS_${item.title.replace(/\s+/g, '_').substring(0,8)}</span>
+                                <span class="text-xs font-bold mt-1 text-foreground uppercase tracking-wider border-b-2 border-foreground w-max pb-0.5">${item.color}</span>
+                                <div class="text-xs text-foreground font-bold uppercase tracking-widest mt-4 underline hover:bg-black hover:text-white transition-colors cursor-pointer inline-block w-max">
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="md:hidden absolute right-0 top-0 text-foreground border-2 border-transparent hover:border-foreground p-1 transition-colors" aria-label="Remove item">
+                                <svg xmlns="http://www.w3.org/200w/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            </button>
+                        </div>
+                        <div class="col-span-4 md:col-span-2 text-center text-sm mt-3 md:mt-1 font-bold text-foreground hidden md:block">${formatPrice(item.priceRaw)}</div>
+                        
+                        <div class="col-span-6 md:col-span-2 flex justify-start md:justify-center mt-3 md:mt-1">
+                            <div class="relative border-2 border-foreground bg-white w-16 shadow-[2px_2px_0_0_#111]">
+                                <select onchange="changeCartQty(${index}, this.value)" class="w-full appearance-none bg-transparent py-1 px-3 text-[14px] font-bold focus:outline-none cursor-pointer">
+                                    ${optionsHTML}
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-foreground">
+                                    <svg xmlns="http://www.w3.org/200w/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="m6 9 6 6 6-6"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-6 md:col-span-2 text-right text-[15px] font-bold mt-3 md:mt-1 text-foreground flex flex-col justify-center">
+                            <span class="md:hidden text-[10px] font-bold text-mutedDark uppercase tracking-widest mb-1 border-b border-dark inline-block w-max self-end">Subtotal</span>
+                            ${formatPrice(itemTotalRaw)}
+                        </div>
+                        
+                        <div class="col-span-1 text-right mt-1 hidden md:block">
+                            <button onclick="removeFromCart(${index})" class="text-foreground border-2 border-transparent hover:border-foreground p-1 transition-all hover:bg-black hover:text-white shadow-[2px_2px_0_0_transparent] hover:shadow-[2px_2px_0_0_#111]" aria-label="Remove item">
+                                <svg xmlns="http://www.w3.org/200w/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                subtotalEl.innerText = formatPrice(subtotal);
+                
+                // --- Kalkulasi Diskon Promo ---
+                let discount = 0;
+                if (appliedPromoData) {
+                    if (appliedPromoData.type === 'fixed') {
+                        discount = Math.min(appliedPromoData.value, subtotal); 
+                    } else if (appliedPromoData.type === 'percent') {
+                        if (appliedPromoData.target === 'all') {
+                            discount = subtotal * (appliedPromoData.value / 100);
+                        } else {
+                            let targetSubtotal = 0;
+                            cartData.forEach(item => {
+                                if (item.title.toLowerCase().includes(appliedPromoData.target)) {
+                                    targetSubtotal += (item.priceRaw * item.qty);
+                                }
+                            });
+                            discount = targetSubtotal * (appliedPromoData.value / 100);
+                        }
+                    }
+                }
+
+                const cartDiscountRow = document.getElementById('cart-discount-row');
+                if (discount > 0) {
+                    cartDiscountRow.classList.remove('hidden');
+                    document.getElementById('cart-promo-label').innerText = appliedPromoCode;
+                    document.getElementById('cart-discount-price').innerText = "- " + formatPrice(discount);
+                } else {
+                    cartDiscountRow.classList.add('hidden');
+                    if(appliedPromoData) {
+                        appliedPromoCode = "";
+                        appliedPromoData = null;
+                        document.getElementById('promo-message').classList.add('hidden');
+                        document.getElementById('promo-input').value = "";
+                    }
+                }
+
+                let cartTotalAfterDiscount = subtotal - discount;
+                totalEl.innerText = formatPrice(cartTotalAfterDiscount);
+
+                badge.innerText = totalItems.toString();
+                headerCount.innerText = totalItems.toString();
+            }
+        }
+
+        // === FETCH API WILAYAH INDONESIA ===
+        const API_WILAYAH_URL = "https://www.emsifa.com/api-wilayah-indonesia/api";
+        const FALLBACK_API_URL = "https://kanglerian.github.io/api-wilayah-indonesia/api";
+
+        async function initLocationDropdowns() {
+            const formProvSelect = document.getElementById('form-provinsi');
+            const provSelect = document.getElementById('chk-provinsi');
+            
+            if(formProvSelect) formProvSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'Memuat Provinsi...' : 'Loading Provinces...') + '</option>';
+            if(provSelect) provSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'Memuat Provinsi...' : 'Loading Provinces...') + '</option>';
+            
+            try {
+                let response = await fetch(`${API_WILAYAH_URL}/provinces.json`).catch(() => null);
+                if (!response || !response.ok) {
+                    response = await fetch(`${FALLBACK_API_URL}/provinces.json`);
+                }
+                if (!response.ok) throw new Error("API failed");
+
+                const provinces = await response.json();
+                
+                if(formProvSelect) formProvSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'Pilih Provinsi...' : 'Select Province...') + '</option>';
+                if(provSelect) provSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'PROVINSI' : 'PROVINCE') + '</option>';
+                
+                provinces.sort((a, b) => a.name.localeCompare(b.name)).forEach(prov => {
+                    if(formProvSelect) {
+                        const option1 = document.createElement('option');
+                        option1.value = prov.id;
+                        option1.text = prov.name;
+                        formProvSelect.appendChild(option1);
+                    }
+                    if(provSelect) {
+                        const option2 = document.createElement('option');
+                        option2.value = prov.id;
+                        option2.text = prov.name;
+                        provSelect.appendChild(option2);
+                    }
+                });
+            } catch (error) {
+                if(formProvSelect) formProvSelect.innerHTML = '<option value="" selected disabled>Gagal memuat data</option>';
+                if(provSelect) provSelect.innerHTML = '<option value="" selected disabled>Gagal memuat data</option>';
+            }
+        }
+
+// === FUNGSI MENGHITUNG BOBOT AKHIR (TOLERANSI 300 GRAM) ===
+        function calculateTotalWeightKg() {
+            let totalActualGrams = 0;
+            let totalVolumeCm3 = 0;
+
+            cartData.forEach(item => {
+                totalActualGrams += (item.weightPerItem * item.qty);
+                totalVolumeCm3 += (item.panjang * item.lebar * item.tinggi * item.qty);
+            });
+            
+            // Rumus Volumetrik Ekspedisi: (P x L x T) / 6000 = Kg (dikali 1000 jadi gram)
+            let totalVolumetricGrams = (totalVolumeCm3 / 6000) * 1000;
+
+            // Ambil bobot paling berat (Chargeable Weight)
+            let chargeableWeightGrams = Math.max(totalActualGrams, totalVolumetricGrams);
+
+            if (chargeableWeightGrams === 0) return 0;
+            
+            // Logika Toleransi JNE/TIKI: Sisa berat di atas 300 gram dihitung naik 1 Kg
+            let weightInKg = chargeableWeightGrams / 1000;
+            let finalKg = Math.floor(weightInKg); 
+            let remainder = weightInKg % 1; 
+
+            if (remainder > 0.3) {
+                finalKg += 1;
+            }
+
+            return finalKg < 1 ? 1 : finalKg; 
+        }
+
+        // === FUNGSI MENGHITUNG TARIF TOTAL (TARIF x KILOGRAM) ===
+        function calculateFinalShipping(isModal = false) {
+            const provSelect = isModal ? document.getElementById('chk-provinsi') : document.getElementById('form-provinsi');
+            const kotaSelect = isModal ? document.getElementById('chk-kota') : document.getElementById('form-kota');
+            const kecSelect = isModal ? document.getElementById('chk-kecamatan') : document.getElementById('form-kecamatan');
+
+            const provId = parseInt(provSelect.value) || 0;
+            const kotaName = kotaSelect.options[kotaSelect.selectedIndex]?.text.toUpperCase() || "";
+            const kecName = kecSelect.options[kecSelect.selectedIndex]?.text.toUpperCase() || "";
+
+            // Tarif Dasar JNE REG dari Jakarta Selatan
+            let cost = 10000; 
+
+            if (provId === 31) cost = 10000; 
+            else if (provId === 36 || provId === 32) cost = 15000; 
+            else if (provId === 33 || provId === 34) cost = 22000; 
+            else if (provId === 35) cost = 25000; 
+            else if (provId === 51) cost = 30000; 
+            else if (provId === 52) cost = 42000; 
+            else if (provId === 53) cost = 55000; 
+            else if (provId === 18) cost = 25000; 
+            else if (provId === 16) cost = 30000; 
+            else if (provId === 15 || provId === 17) cost = 35000; 
+            else if (provId === 13 || provId === 14 || provId === 21) cost = 42000; 
+            else if (provId === 12) cost = 45000; 
+            else if (provId === 11) cost = 52000; 
+            else if (provId >= 61 && provId <= 65) cost = 50000; 
+            else if (provId >= 71 && provId <= 76) cost = 60000; 
+            else if (provId === 81 || provId === 82) cost = 90000; 
+            else if (provId >= 91) cost = 120000; 
+
+            if (kotaName) {
+                if (kotaName.includes("BOGOR") || kotaName.includes("DEPOK") || kotaName.includes("TANGERANG") || kotaName.includes("BEKASI")) {
+                    cost = 11000; 
+                } 
+                else if (kotaName === "KOTA BANDUNG" || kotaName === "KOTA CIMAHI") cost = 12000;
+                else if (kotaName === "KOTA SEMARANG" || kotaName === "KOTA YOGYAKARTA") cost = 18000;
+                else if (kotaName === "KOTA SURABAYA" || kotaName === "KOTA MALANG") cost = 20000;
+                else if (kotaName === "KOTA MEDAN") cost = 38000;
+                else if (kotaName === "KOTA MAKASSAR") cost = 45000;
+                else if (kotaName === "KOTA BALIKPAPAN" || kotaName === "KOTA PONTIANAK") cost = 42000;
+                else if (kotaName.includes("KABUPATEN")) {
+                    cost += 8000; 
+                }
+            }
+
+            if (kecName) {
+                if (kecName.includes("KEPULAUAN") || kecName.includes("PULAU") || kecName.includes("NUSA") || kecName.includes("GUNUNG")) {
+                    cost += 25000; 
+                } else {
+                    let variance = (kecName.length % 3) * 1000;
+                    cost += variance;
+                }
+            }
+
+            // === APLIKASI BERAT KILOGRAM ===
+            let totalKg = calculateTotalWeightKg();
+            if (totalKg === 0) totalKg = 1; 
+
+            // Harga Akhir = Tarif Dasar Wilayah x Jumlah Kilo
+            provinceCost = cost * totalKg; 
+
+            updateShippingOptionsUI();
+        }
+
+        async function updateCheckoutKota() {
+            const provSelect = document.getElementById('chk-provinsi');
+            const provId = provSelect.value;
+            const kotaSelect = document.getElementById('chk-kota');
+            const kecSelect = document.getElementById('chk-kecamatan');
+
+            if (provId) calculateFinalShipping(true);
+
+            kotaSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+            kotaSelect.disabled = true;
+            kecSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'KECAMATAN' : 'DISTRICT') + '</option>';
+            kecSelect.disabled = true;
+
+            if (!provId) return;
+
+            try {
+                let response = await fetch(`${API_WILAYAH_URL}/regencies/${provId}.json`).catch(() => null);
+                if (!response || !response.ok) response = await fetch(`${FALLBACK_API_URL}/regencies/${provId}.json`);
+                if (!response.ok) throw new Error("API failed");
+
+                const regencies = await response.json();
+                kotaSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'KOTA' : 'CITY') + '</option>';
+                kotaSelect.disabled = false;
+
+                regencies.sort((a, b) => a.name.localeCompare(b.name)).forEach(kota => {
+                    const option = document.createElement('option');
+                    option.value = kota.id;
+                    option.text = kota.name;
+                    kotaSelect.appendChild(option);
+                });
+            } catch (error) {
+                kotaSelect.innerHTML = '<option value="" selected disabled>Error</option>';
+            }
+        }
+
+        async function updateCheckoutKecamatan() {
+            const kotaId = document.getElementById('chk-kota').value;
+            const kecSelect = document.getElementById('chk-kecamatan');
+
+            if (kotaId) calculateFinalShipping(true);
+
+            kecSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+            kecSelect.disabled = true;
+
+            if (!kotaId) return;
+
+            try {
+                let response = await fetch(`${API_WILAYAH_URL}/districts/${kotaId}.json`).catch(() => null);
+                if (!response || !response.ok) response = await fetch(`${FALLBACK_API_URL}/districts/${kotaId}.json`);
+                if (!response.ok) throw new Error("API failed");
+
+                const districts = await response.json();
+                kecSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'KECAMATAN' : 'DISTRICT') + '</option>';
+                kecSelect.disabled = false;
+
+                districts.sort((a, b) => a.name.localeCompare(b.name)).forEach(kec => {
+                    const option = document.createElement('option');
+                    option.value = kec.id;
+                    option.text = kec.name;
+                    kecSelect.appendChild(option);
+                });
+            } catch (error) {
+                kecSelect.innerHTML = '<option value="" selected disabled>Error</option>';
+            }
+        }
+
+        async function updateCheckoutKotaForm() {
+            const provSelect = document.getElementById('form-provinsi');
+            const provId = provSelect.value;
+            const kotaSelect = document.getElementById('form-kota');
+            const kecSelect = document.getElementById('form-kecamatan');
+
+            if (provId) calculateFinalShipping(false);
+
+            kotaSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+            kotaSelect.disabled = true;
+            kecSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'Pilih Wilayah...' : 'Select District...') + '</option>';
+            kecSelect.disabled = true;
+
+            if (!provId) return;
+
+            try {
+                let response = await fetch(`${API_WILAYAH_URL}/regencies/${provId}.json`).catch(() => null);
+                if (!response || !response.ok) response = await fetch(`${FALLBACK_API_URL}/regencies/${provId}.json`);
+                if (!response.ok) throw new Error("API failed");
+
+                const regencies = await response.json();
+                kotaSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'Pilih Kota...' : 'Select City...') + '</option>';
+                kotaSelect.disabled = false;
+
+                regencies.sort((a, b) => a.name.localeCompare(b.name)).forEach(kota => {
+                    const option = document.createElement('option');
+                    option.value = kota.id;
+                    option.text = kota.name;
+                    kotaSelect.appendChild(option);
+                });
+            } catch (error) {
+                kotaSelect.innerHTML = '<option value="" selected disabled>Error</option>';
+            }
+        }
+
+        async function updateCheckoutKecamatanForm() {
+            const kotaId = document.getElementById('form-kota').value;
+            const kecSelect = document.getElementById('form-kecamatan');
+
+            if (kotaId) calculateFinalShipping(false);
+
+            kecSelect.innerHTML = '<option value="" selected disabled>Loading...</option>';
+            kecSelect.disabled = true;
+
+            if (!kotaId) return;
+
+            try {
+                let response = await fetch(`${API_WILAYAH_URL}/districts/${kotaId}.json`).catch(() => null);
+                if (!response || !response.ok) response = await fetch(`${FALLBACK_API_URL}/districts/${kotaId}.json`);
+                if (!response.ok) throw new Error("API failed");
+
+                const districts = await response.json();
+                kecSelect.innerHTML = '<option value="" selected disabled>' + (currentLang === 'id' ? 'Pilih Wilayah...' : 'Select District...') + '</option>';
+                kecSelect.disabled = false;
+
+                districts.sort((a, b) => a.name.localeCompare(b.name)).forEach(kec => {
+                    const option = document.createElement('option');
+                    option.value = kec.id;
+                    option.text = kec.name;
+                    kecSelect.appendChild(option);
+                });
+            } catch (error) {
+                kecSelect.innerHTML = '<option value="" selected disabled>Error</option>';
+            }
+        }
+
+        // === FUNGSI BUKA TUTUP KERANJANG DAN CHECKOUT ===
+        function openCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            modal.scrollTo(0, 0);
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+            if (document.getElementById('product-modal').classList.contains('hidden') && 
+                document.getElementById('login-modal').classList.contains('hidden')) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function openCheckout() {
+            if (cartData.length === 0) {
+                showToast(currentLang === 'id' ? "Keranjang Anda kosong." : "Your cart is empty.");
+                return;
+            }
+            
+            document.getElementById('cart-modal').classList.add('hidden');
+            updateCheckoutUI();
+            renderCheckoutItems(); 
+            initLocationDropdowns(); 
+            
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            modal.scrollTo(0, 0);
+        }
+
+        function backToCart() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function toggleCheckoutAccordion(contentId, iconId) {
+            const content = document.getElementById(contentId);
+            const icon = document.getElementById(iconId);
+            
+            if (!content.classList.contains('active')) {
+                content.classList.add('active');
+                if (icon) icon.classList.add('rotate-180');
+            } else {
+                content.classList.remove('active');
+                if (icon) icon.classList.remove('rotate-180');
+            }
+        }
+
+        function renderCheckoutItems() {
+            const container = document.getElementById('checkout-items-container');
+            container.innerHTML = '';
+            
+            cartData.forEach((item, index) => {
+                const itemTotalRaw = item.priceRaw * item.qty;
+                const row = document.createElement('div');
+                row.className = "grid grid-cols-12 gap-2 p-4 border-b-2 border-foreground items-center font-satoshi font-bold text-[14px]";
+                
+                row.innerHTML = `
+                    <div class="col-span-5 md:col-span-4 flex flex-col md:flex-row gap-4">
+                        <div class="w-16 h-16 md:w-20 md:h-20 bg-white shrink-0 border-2 border-foreground shadow-[2px_2px_0_0_#111]">
+                            <img src="${item.imgSrc}" class="w-full h-full object-cover mix-blend-multiply">
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="font-bold text-foreground uppercase tracking-widest text-[11px] md:text-[14px] leading-tight">${item.title}</span>
+                            <span class="text-[9px] md:text-[10px] text-mutedDark mt-1 uppercase tracking-wider bg-gray-200 px-1 inline-block border border-dark w-max">UMBASS_${item.title.replace(/\s+/g, '_').substring(0,6)}</span>
+                            <span class="md:hidden text-[11px] text-foreground mt-2">${formatPrice(item.priceRaw)}</span>
+                        </div>
+                    </div>
+                    <div class="col-span-2 text-center text-mutedDark hidden md:block">Rp 0</div>
+                    <div class="col-span-2 text-center text-foreground hidden md:block">${formatPrice(item.priceRaw)}</div>
+                    <div class="col-span-2 md:col-span-1 text-center flex justify-center">
+                        <span class="font-satoshi text-white bg-foreground border-2 border-foreground px-2 py-1 shadow-[2px_2px_0_0_#ccc]">${item.qty}</span>
+                    </div>
+                    <div class="col-span-4 md:col-span-2 text-right text-foreground flex items-center justify-end pr-2">${formatPrice(itemTotalRaw)}</div>
+                    <div class="col-span-1 flex items-center justify-end md:justify-center">
+                        <button onclick="removeFromCheckout(${index})" class="text-foreground hover:bg-black hover:text-white border-2 border-transparent hover:border-foreground p-1 transition-all shadow-[2px_2px_0_0_transparent] hover:shadow-[2px_2px_0_0_#111]" aria-label="Hapus Item">
+                            <svg xmlns="http://www.w3.org/200w/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function removeFromCheckout(index) {
+            cartData.splice(index, 1);
+            updateCartUI(); 
+            if (cartData.length === 0) {
+                backToCart();
+                showToast(currentLang === 'id' ? "Keranjang Anda kosong." : "Your cart is empty.");
+                return;
+            }
+            renderCheckoutItems();
+            updateCheckoutUI();
+            showToast(currentLang === 'id' ? "Barang dihapus dari pesanan." : "Item removed from order.");
+        }
+
+        function updateShippingOptionsUI() {
+            const jneCost = provinceCost;
+            const tikiCost = Math.max(9000, provinceCost - 3000); 
+
+            document.getElementById('cost-jne').innerText = formatPrice(jneCost);
+            document.querySelector('input[value="JNE"]').setAttribute('onchange', `updateCourierCost('JNE', ${jneCost})`);
+            
+            document.getElementById('cost-tiki').innerText = formatPrice(tikiCost);
+            document.querySelector('input[value="TIKI"]').setAttribute('onchange', `updateCourierCost('TIKI', ${tikiCost})`);
+
+            const activeRadio = document.querySelector('input[name="courier"]:checked');
+            if(activeRadio) activeRadio.dispatchEvent(new Event('change'));
+        }
+
+        function updateCourierCost(name, cost) {
+            courierOffset = parseInt(cost);
+            
+            const labels = document.querySelectorAll('.courier-label');
+            labels.forEach(label => {
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio.checked) {
+                    label.classList.add('bg-[#fdfaf5]');
+                    label.classList.remove('bg-white', 'hover:bg-gray-50');
+                } else {
+                    label.classList.remove('bg-[#fdfaf5]');
+                    label.classList.add('bg-white', 'hover:bg-gray-50');
+                }
+            });
+
+            updateCheckoutUI();
+        }
+
+        function updateCheckoutUI() {
+            let tempSub = 0;
+            cartData.forEach(i => tempSub += (i.priceRaw * i.qty));
+            cartSubtotal = tempSub;
+
+            let finalShippingCost = courierOffset > 0 ? courierOffset : 15000;
+            if(cartSubtotal === 0) finalShippingCost = 0;
+
+            document.getElementById('chk-subtotal-right').innerText = formatPrice(cartSubtotal);
+            document.getElementById('chk-shipping-right').innerText = formatPrice(finalShippingCost);
+            document.getElementById('chk-shipping-right').classList.remove('text-mutedDark');
+            
+            // --- Kalkulasi Diskon Promo di Checkout ---
+            let discount = 0;
+            if (appliedPromoData) {
+                if (appliedPromoData.type === 'fixed') {
+                    discount = Math.min(appliedPromoData.value, cartSubtotal);
+                } else if (appliedPromoData.type === 'percent') {
+                    if (appliedPromoData.target === 'all') {
+                        discount = cartSubtotal * (appliedPromoData.value / 100);
+                    } else {
+                        let targetSubtotal = 0;
+                        cartData.forEach(item => {
+                            if (item.title.toLowerCase().includes(appliedPromoData.target)) {
+                                targetSubtotal += (item.priceRaw * item.qty);
+                            }
+                        });
+                        discount = targetSubtotal * (appliedPromoData.value / 100);
+                    }
+                }
+            }
+
+            const chkDiscountRow = document.getElementById('chk-discount-row');
+            if (discount > 0) {
+                chkDiscountRow.classList.remove('hidden');
+                document.getElementById('chk-promo-label').innerText = appliedPromoCode;
+                document.getElementById('chk-discount-right').innerText = "- " + formatPrice(discount);
+            } else {
+                chkDiscountRow.classList.add('hidden');
+            }
+
+            const checkoutTotal = (cartSubtotal - discount) + finalShippingCost;
+            finalCheckoutTotal = checkoutTotal; 
+
+            document.getElementById('chk-grand-total').innerText = formatPrice(checkoutTotal);
+            document.getElementById('chk-amount-due').innerText = formatPrice(checkoutTotal);
+            
+            const btnPlace = document.getElementById('btn-place-order');
+            if(cartSubtotal > 0) {
+                btnPlace.classList.remove('bg-[#838282]', 'cursor-not-allowed', 'border-transparent');
+                btnPlace.classList.add('bg-black', 'border-black');
+            } else {
+                btnPlace.classList.add('bg-[#838282]', 'cursor-not-allowed', 'border-transparent');
+                btnPlace.classList.remove('bg-black', 'border-black');
+            }
+        }
+
+        // === FUNGSI PESANAN (PROCESS ORDER) & STATUS LOGIC ===
+async function processOrder() {
+            if (cartData.length === 0) return;
+
+            // 1. Validasi form alamat agar tidak kosong
+            const reqFields = document.querySelectorAll('#main-address-form .checkout-input:not([type="checkbox"]):not([disabled])');
+            let isValid = true;
+            reqFields.forEach(f => {
+                if(f.value.trim() === '') {
+                    isValid = false;
+                    f.classList.add('border-red-600', 'bg-red-50');
+                } else {
+                    f.classList.remove('border-red-600', 'bg-red-50');
+                }
+            });
+
+            if(!isValid) {
+                showToast(currentLang === 'id' ? "Mohon lengkapi alamat pengiriman." : "Please complete shipping address.");
+                return;
+            }
+
+            // 2. Ambil Data Kurir
+            const selectedCourierRadio = document.querySelector('input[name="courier"]:checked');
+            currentCourierName = selectedCourierRadio ? selectedCourierRadio.value + " REG" : "Reguler";
+
+            // --- PERSIAPAN DATA UNTUK MIDTRANS DASHBOARD ---
+            const formInputs = document.querySelectorAll('#main-address-form input');
+            const fName = formInputs[0].value;
+            const lName = formInputs[1].value;
+            const address = formInputs[2].value;
+            const zip = formInputs[3].value;
+            const phone = "0" + formInputs[4].value; 
+            const email = formInputs[5].value;
+
+            const kotaSelect = document.getElementById('form-kota');
+            const cityName = kotaSelect.options[kotaSelect.selectedIndex]?.text || "Jakarta";
+
+            const customerDetails = {
+                first_name: fName,
+                last_name: lName,
+                email: email,
+                phone: phone,
+                shipping_address: {
+                    first_name: fName,
+                    last_name: lName,
+                    email: email,
+                    phone: phone,
+                    address: address,
+                    city: cityName,
+                    postal_code: zip,
+                    country_code: "IDN"
+                }
+            };
+
+            let itemDetails = cartData.map(item => ({
+                id: "PRD-" + item.title.replace(/\s+/g, '').substring(0,8),
+                price: item.priceRaw,
+                quantity: item.qty,
+                name: item.title.substring(0, 50) 
+            }));
+
+            let finalShippingCost = courierOffset > 0 ? courierOffset : 15000;
+            if (finalShippingCost > 0) {
+                itemDetails.push({
+                    id: "SHIPPING",
+                    price: finalShippingCost,
+                    quantity: 1,
+                    name: "Ongkir - " + currentCourierName
+                });
+            }
+
+            let discountVal = 0;
+            if (appliedPromoData) {
+                if (appliedPromoData.type === 'fixed') {
+                    discountVal = Math.min(appliedPromoData.value, cartSubtotal);
+                } else if (appliedPromoData.type === 'percent') {
+                    if (appliedPromoData.target === 'all') {
+                        discountVal = cartSubtotal * (appliedPromoData.value / 100);
+                    } else {
+                        let targetSubtotal = 0;
+                        cartData.forEach(item => {
+                            if (item.title.toLowerCase().includes(appliedPromoData.target)) {
+                                targetSubtotal += (item.priceRaw * item.qty);
+                            }
+                        });
+                        discountVal = targetSubtotal * (appliedPromoData.value / 100);
+                    }
+                }
+            }
+            if (discountVal > 0) {
+                itemDetails.push({
+                    id: "PROMO-" + appliedPromoCode,
+                    price: -Math.round(discountVal), 
+                    quantity: 1,
+                    name: "Diskon Promo"
+                });
+            }
+
+            const btnPlace = document.getElementById('btn-place-order');
+            const originalText = btnPlace.innerHTML;
+            btnPlace.innerHTML = "MEMPROSES...";
+            btnPlace.disabled = true;
+
+            try {
+                const response = await fetch('https://umbass-backend.vercel.app/buat-transaksi', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        harga: finalCheckoutTotal,
+                        customer: customerDetails,
+                        items: itemDetails
+                    })
+                });
+                
+                const data = await response.json();
+
+                btnPlace.innerHTML = originalText;
+                btnPlace.disabled = false;
+
+                // --- REDIRECT LANGSUNG KE MIDTRANS (BUKAN POP-UP) ---
+                window.location.href = `https://app.sandbox.midtrans.com/snap/v2/vtweb/${data.token}`;
+
+            } catch (error) {
+                console.error(error);
+                btnPlace.innerHTML = originalText;
+                btnPlace.disabled = false;
+                showToast("Koneksi gagal. Periksa URL Backend Anda.");
+            }
+        }
+
+        // === FITUR PENCARIAN (SEARCH) ===
+        const productDatabase = [
+            {
+                keywords: ['kirana', 'cream', 'krem'],
+                args: ['Cream Kirana Tote Bag', 'Rp 201.920', 'Rp 403.840', 'https://i.ibb.co.com/XZrnd8Rd/Triple-Kirana.jpg', 'https://i.ibb.co.com/fzyyTNkS/Cream-Kirana-1.jpg', 'https://i.ibb.co.com/f6cktSg/Cream-Kirana-2.jpg', 'https://i.ibb.co.com/nXChwPh/Cream-Kirana-3.jpg', 'https://i.ibb.co.com/PVDs1nY/Whats-App-Image-2026-05-23-at-14-19-23.jpg']
+            },
+            {
+                keywords: ['kirana', 'red', 'merah'],
+                args: ['Red Kirana Tote Bag', 'Rp 201.920', 'Rp 403.840', 'https://i.ibb.co.com/CpGJd9Ft/1-page-0001-1.jpg', 'https://i.ibb.co.com/CpGJd9Ft/1-page-0001-1.jpg', 'https://i.ibb.co.com/d0W0skJH/Red-Kirana-2.jpg', 'https://i.ibb.co.com/NdzyGmJL/Red-Kirana-3.jpg', 'https://i.ibb.co.com/PVDs1nY/Whats-App-Image-2026-05-23-at-14-19-23.jpg']
+            },
+            {
+                keywords: ['kirana', 'black', 'hitam'],
+                args: ['Black Kirana Tote Bag', 'Rp 201.920', 'Rp 403.840', 'https://i.ibb.co.com/F4SdB0ph/Black-Kirana-1.jpg', 'https://i.ibb.co.com/F4SdB0ph/Black-Kirana-1.jpg', 'https://i.ibb.co.com/8DKC29NY/Black-Kirana-2.jpg', 'https://i.ibb.co.com/8TnBnmY/Black-Kirana-3.jpg', 'https://i.ibb.co.com/PVDs1nY/Whats-App-Image-2026-05-23-at-14-19-23.jpg']
+            },
+            {
+                keywords: ['luna', 'taupe', 'coklat'],
+                args: ['Taupe Luna Bag', 'Rp 654.460', 'Rp 1.522.000', 'https://i.ibb.co.com/CsVkjM6N/Whats-App-Image-2026-05-23-at-13-50-09.jpg', 'https://i.ibb.co.com/CsVkjM6N/Whats-App-Image-2026-05-23-at-13-50-09.jpg', 'https://i.ibb.co.com/LD8hmqJx/Whats-App-Image-2026-05-23-at-13-50-09-3.jpg', 'https://i.ibb.co.com/zyYt4NY/Whats-App-Image-2026-05-23-at-13-50-09-1.jpg', 'https://i.ibb.co.com/FLFsqDHy/Whats-App-Image-2026-05-23-at-14-20-45.jpg']
+            },
+            {
+                keywords: ['luna', 'black', 'hitam'],
+                args: ['Black Luna Bag', 'Rp 654.460', 'Rp 1.522.000', 'https://i.ibb.co.com/60VCmFZ5/Chat-GPT-Image-May-22-2026-04-24-15-PM.png', 'https://i.ibb.co.com/60VCmFZ5/Chat-GPT-Image-May-22-2026-04-24-15-PM.png', 'https://i.ibb.co.com/DfkzDLfC/Whats-App-Image-2026-05-23-at-11-20-22-2.jpg', 'https://i.ibb.co.com/XxCvL7Fs/Whats-App-Image-2026-05-23-at-11-20-22.jpg', 'https://i.ibb.co.com/FLFsqDHy/Whats-App-Image-2026-05-23-at-14-20-45.jpg']
+            },
+            {
+                keywords: ['luna', 'burgundy', 'merah tua', 'maroon'],
+                args: ['Burgundy Luna Bag', 'Rp 654.460', 'Rp 1.522.000', 'https://i.ibb.co.com/MkFMHFfN/Whats-App-Image-2026-05-23-at-13-26-58.jpg', 'https://i.ibb.co.com/MkFMHFfN/Whats-App-Image-2026-05-23-at-13-26-58.jpg', 'https://i.ibb.co.com/6c7crTqf/Whats-App-Image-2026-05-23-at-13-26-58-3.jpg', 'https://i.ibb.co.com/FjW7Gqg/Whats-App-Image-2026-05-23-at-13-26-58-1.jpg', 'https://i.ibb.co.com/FLFsqDHy/Whats-App-Image-2026-05-23-at-14-20-45.jpg']
+            }
+        ];
+
+        function toggleSearch() {
+            const dropdown = document.getElementById('search-dropdown');
+            dropdown.classList.toggle('hidden');
+            if (!dropdown.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearchEnter(event) {
+            if (event.key === "Enter") {
+                executeSearch();
+            }
+        }
+
+        function executeSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            if (!query) return;
+
+            let foundProduct = null;
+            for (const product of productDatabase) {
+                const titleMatch = product.args[0].toLowerCase().includes(query);
+                const keywordMatch = product.keywords.some(kw => kw.includes(query) || query.includes(kw));
+                if (titleMatch || keywordMatch) {
+                    foundProduct = product;
+                    break; 
+                }
+            }
+
+            if (foundProduct) {
+                toggleSearch();
+                document.getElementById('search-input').value = '';
+                openProduct(...foundProduct.args);
+            } else {
+                const inputField = document.getElementById('search-input');
+                const oldPlaceholder = inputField.placeholder;
+                inputField.value = "";
+                inputField.placeholder = "Produk tidak ditemukan...";
+                setTimeout(() => { inputField.placeholder = oldPlaceholder; }, 2000);
+            }
+        }
+        // === PENANGKAP REDIRECT MIDTRANS ===
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get('order_id');
+            const transactionStatus = urlParams.get('transaction_status');
+
+            // Jika ada pelanggan yang baru pulang dari Midtrans
+            if (orderId && (transactionStatus === 'settlement' || transactionStatus === 'capture' || transactionStatus === 'pending')) {
+                
+                // 1. Kosongkan keranjang secara otomatis karena sudah dibeli
+                cartData = [];
+                updateCartUI();
+
+                // 2. Sembunyikan modal lain, langsung buka Status Pesanan
+                document.getElementById('checkout-modal').classList.add('hidden');
+                document.getElementById('cart-modal').classList.add('hidden');
+                
+                const statusModal = document.getElementById('order-status-modal');
+                statusModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+
+                // 3. Masukkan Order ID dari Midtrans ke layar secara dinamis
+                document.getElementById('os-final-id').innerText = orderId;
+
+                // --- AWAL KODE TAMBAHAN UNDUH INVOICE ---
+                const btnInvoice = document.getElementById('btn-download-invoice');
+                
+                // Cek apakah pembayarannya sukses/settlement
+                if (transactionStatus === 'settlement' || transactionStatus === 'capture') {
+                    // Aktifkan tombol (buang efek buram)
+                    btnInvoice.classList.remove('pointer-events-none', 'opacity-50');
+                    
+                    // Buat link ke sistem tanda terima (receipt) bawaan Midtrans Sandbox
+                    // Ganti 'app.sandbox' menjadi 'app' jika toko Anda sudah Live/Production
+                    const receiptUrl = `https://app.sandbox.midtrans.com/snap/v1/transactions/${orderId}/pdf`;
+                    
+                    // Pasang link tersebut ke tombol
+                    btnInvoice.href = receiptUrl;
+                } else {
+                    // Jika masih pending/belum dibayar, matikan tombol
+                    btnInvoice.classList.add('pointer-events-none', 'opacity-50');
+                    btnInvoice.href = "#";
+                }
+                // --- AKHIR KODE TAMBAHAN ---
+                
+                // 4. Sesuaikan warna dan teks berdasarkan status asli dari Midtrans
+                const statusBadge = document.getElementById('os-current-status');
+                if (transactionStatus === 'pending') {
+                    statusBadge.innerText = "MENUNGGU PEMBAYARAN";
+                    statusBadge.parentElement.classList.replace('bg-black', 'bg-yellow-500');
+                    statusBadge.parentElement.classList.replace('text-white', 'text-black');
+                } else {
+                    statusBadge.innerText = "PEMBAYARAN BERHASIL";
+                    statusBadge.parentElement.classList.replace('bg-yellow-500', 'bg-black');
+                    statusBadge.parentElement.classList.replace('text-black', 'text-white');
+                }
+
+                // 5. Bersihkan URL agar rapi kembali tanpa harus reload
+                window.history.replaceState({}, document.title, window.location.pathname);
+                
+                // Munculkan notifikasi
+                setTimeout(() => {
+                    showToast(currentLang === 'id' ? "Pesanan Anda sedang kami siapkan!" : "Your order is being processed!");
+                }, 1000);
+            }
+        });
+        // Init
+        updateCartUI();
+        checkLoginState();
+    </script>
+   HTML <button id="tombol-beli">Beli</button>
+   <!-- SCRIPT MIDTRANS (Wajib ada) -->
+<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-n6AS5iASGcRW0lrf"></script>
+</body>
+</html>
